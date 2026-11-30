@@ -73,6 +73,16 @@
   animation: marquee-x 36s linear infinite;
 }
 
+/* Flowing shimmer along the methodology connector */
+@keyframes flow-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.animate-flow-shimmer {
+  background-size: 200% 100%;
+  animation: flow-shimmer 3.2s linear infinite;
+}
+
 /* Animated border glow */
 @keyframes border-rotate {
   to { --angle: 360deg; }

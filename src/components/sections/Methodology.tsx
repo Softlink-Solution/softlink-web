@@ -17,15 +17,38 @@ export function Methodology() {
           subtitle="A connected workflow that takes your idea from first conversation to long-term support."
         />
         <ol className="relative mt-16 grid gap-8 md:grid-cols-5 md:gap-4">
-          {/* connector line */}
-          <motion.div
-            aria-hidden="true"
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.4, ease: 'easeInOut', delay: 0.3 }}
-            className="absolute left-0 right-0 top-7 hidden h-px origin-left bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent md:block"
-          />
+          {/* animated connector: base line + flowing shimmer + node dots */}
+          <div aria-hidden="true" className="absolute inset-x-0 top-7 hidden md:block">
+            <motion.div
+              initial={reduce ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, ease: 'easeInOut', delay: 0.3 }}
+              className="h-px origin-left bg-slate-200 dark:bg-white/15"
+            />
+            <motion.div
+              initial={reduce ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, ease: 'easeInOut', delay: 0.3 }}
+              className="absolute inset-0 h-px origin-left bg-gradient-to-r from-emerald-500/70 via-emerald-400/70 to-emerald-500/70"
+            />
+            {/* flowing highlight traveling along the line */}
+            {!reduce && (
+              <div
+                aria-hidden="true"
+                className="animate-flow-shimmer absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent dark:via-emerald-300/50"
+              />
+            )}
+            {/* node dots centered under each stage icon */}
+            {[10, 30, 50, 70, 90].map((left) => (
+              <span
+                key={left}
+                className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-emerald-500 bg-white dark:bg-brand-navy"
+                style={{ left: `${left}%` }}
+              />
+            ))}
+          </div>
           {methodology.map((stage, i) => (
             <Reveal key={stage.number} delay={i * 0.12} as="li" className="relative">
               <div className="flex flex-col items-center text-center">
