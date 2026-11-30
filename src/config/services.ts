@@ -4,12 +4,22 @@ import {
   Cpu, LineChart, Headset,
 } from 'lucide-react'
 
+export type ServiceAccent =
+  | 'emerald'
+  | 'sky'
+  | 'violet'
+  | 'amber'
+  | 'rose'
+  | 'cyan'
+  | 'orange'
+  | 'teal'
+
 export interface Service {
   id: string
   title: string
   description: string
   icon: LucideIcon
-  href: string
+  accent: ServiceAccent
 }
 
 export const services: Service[] = [
@@ -19,7 +29,7 @@ export const services: Service[] = [
     description:
       'Tailored software built around your business processes — from internal tools to full-scale platforms, engineered for reliability and long-term maintainability.',
     icon: Code2,
-    href: '#contact',
+    accent: 'emerald',
   },
   {
     id: 'saas',
@@ -27,7 +37,7 @@ export const services: Service[] = [
     description:
       'Multi-tenant SaaS products with subscription billing, role-based access, dashboards and APIs designed to scale from first user to enterprise.',
     icon: Cloud,
-    href: '#contact',
+    accent: 'sky',
   },
   {
     id: 'enterprise',
@@ -35,7 +45,7 @@ export const services: Service[] = [
     description:
       'Enterprise-grade systems for large organizations: integrated workflows, reporting, governance and architecture designed for complex operations.',
     icon: Blocks,
-    href: '#contact',
+    accent: 'violet',
   },
   {
     id: 'automation',
@@ -43,7 +53,7 @@ export const services: Service[] = [
     description:
       'Automate repetitive workflows, approvals and data movement to reduce manual effort, eliminate errors and free your team for higher-value work.',
     icon: Cpu,
-    href: '#contact',
+    accent: 'amber',
   },
   {
     id: 'cybersecurity',
@@ -51,7 +61,7 @@ export const services: Service[] = [
     description:
       'Application security reviews, secure architecture, access control hardening and network security practices to protect your systems and data.',
     icon: ShieldCheck,
-    href: '#contact',
+    accent: 'rose',
   },
   {
     id: 'cloud',
@@ -59,7 +69,7 @@ export const services: Service[] = [
     description:
       'Cloud hosting setup, containerized deployments, CI/CD pipelines and infrastructure configuration for fast, reliable, repeatable releases.',
     icon: Globe,
-    href: '#contact',
+    accent: 'cyan',
   },
   {
     id: 'database',
@@ -67,7 +77,7 @@ export const services: Service[] = [
     description:
       'Database design, performance tuning, migrations and management for MySQL, PostgreSQL and Redis workloads of any scale.',
     icon: Database,
-    href: '#contact',
+    accent: 'teal',
   },
   {
     id: 'api',
@@ -75,7 +85,7 @@ export const services: Service[] = [
     description:
       'REST APIs, webhooks and third-party integrations that connect your tools, payment systems, mobile apps and external services.',
     icon: LineChart,
-    href: '#contact',
+    accent: 'orange',
   },
   {
     id: 'web',
@@ -83,7 +93,7 @@ export const services: Service[] = [
     description:
       'Fast, accessible, responsive web applications built with modern frameworks — marketing sites, portals, dashboards and e-commerce.',
     icon: Globe,
-    href: '#contact',
+    accent: 'sky',
   },
   {
     id: 'consulting',
@@ -91,6 +101,6 @@ export const services: Service[] = [
     description:
       'Technical guidance on architecture, technology selection, digital roadmaps and ongoing support for the systems we build and maintain.',
     icon: Headset,
-    href: '#contact',
+    accent: 'violet',
   },
 ]
