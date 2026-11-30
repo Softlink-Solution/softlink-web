@@ -10,7 +10,6 @@ import { Products } from './components/sections/Products'
 import { Industries } from './components/sections/Industries'
 import { WhySoftlink } from './components/sections/WhySoftlink'
 import { Methodology } from './components/sections/Methodology'
-import { Stats } from './components/sections/Stats'
 import { Insights } from './components/sections/Insights'
 import { Faq } from './components/sections/Faq'
 import { Contact } from './components/sections/Contact'
@@ -36,7 +35,6 @@ export default function App() {
         <Industries />
         <WhySoftlink />
         <Methodology />
-        <Stats />
         <Insights />
         <Faq />
         <Contact />
