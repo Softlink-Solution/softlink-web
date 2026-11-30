@@ -9,7 +9,6 @@ import { Services } from './components/sections/Services'
 import { Products } from './components/sections/Products'
 import { Industries } from './components/sections/Industries'
 import { WhySoftlink } from './components/sections/WhySoftlink'
-import { TechEcosystem } from './components/sections/TechEcosystem'
 import { Methodology } from './components/sections/Methodology'
 import { Stats } from './components/sections/Stats'
 import { Insights } from './components/sections/Insights'
@@ -36,7 +35,6 @@ export default function App() {
         <Products />
         <Industries />
         <WhySoftlink />
-        <TechEcosystem />
         <Methodology />
         <Stats />
         <Insights />

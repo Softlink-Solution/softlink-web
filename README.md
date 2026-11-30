@@ -46,7 +46,6 @@ All site content lives in `src/config/` — edit these files, not components:
 | `products.ts` | Product cards + modal content (8) |
 | `industries.ts` | Industry cards (8) |
 | `why.ts` | "Why Softlink" items |
-| `tech.ts` | Technology ecosystem categories |
 | `methodology.ts` | Discover → Support stages |
 | `about.ts` | About intro, mission, vision, principles, fact counts |
 | `articles.ts` | Insights articles (title, summary, category, date, body) |
