@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { ShieldCheck, Hammer, Users, Compass } from 'lucide-react'
+import { ShieldCheck, Hammer, Users, Compass, Layers, Package, Building2, ListOrdered } from 'lucide-react'
 
 export const aboutIntro = {
   eyebrow: 'About Softlink',
@@ -57,8 +57,8 @@ export const values: Value[] = [
 
 /** Real counts derived from site configuration — safe to display. */
 export const aboutFacts = [
-  { value: '10', label: 'Engineering services' },
-  { value: '8', label: 'Products in our ecosystem' },
-  { value: '8', label: 'Industries served' },
-  { value: '5', label: 'Stages in our process' },
+  { value: '10', label: 'Engineering services', icon: Layers },
+  { value: '8', label: 'Products in our ecosystem', icon: Package },
+  { value: '8', label: 'Industries served', icon: Building2 },
+  { value: '5', label: 'Stages in our process', icon: ListOrdered },
 ]

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, MapPin, Plus } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
+import { Counter } from '../ui/Counter'
 import { company } from '../../config/company'
 import { aboutIntro, mission, vision, values, aboutFacts } from '../../config/about'
 
@@ -194,7 +195,7 @@ export function About() {
                   {f.label}
                 </dt>
                 <dd className="mt-2 bg-gradient-to-br from-emerald-500 to-emerald-700 bg-clip-text text-4xl font-black tracking-tight text-transparent">
-                  {f.value}
+                  <Counter value={Number(f.value)} />
                 </dd>
               </div>
             ))}
