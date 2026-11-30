@@ -4,6 +4,16 @@ import {
   Coffee, Truck,
 } from 'lucide-react'
 
+export type ProductAccent =
+  | 'emerald'
+  | 'teal'
+  | 'sky'
+  | 'violet'
+  | 'amber'
+  | 'rose'
+  | 'cyan'
+  | 'orange'
+
 export interface Product {
   id: string
   name: string
@@ -11,6 +21,7 @@ export interface Product {
   description: string
   category: string
   icon: LucideIcon
+  accent: ProductAccent
   featured?: boolean
 }
 
@@ -23,6 +34,7 @@ export const products: Product[] = [
       'A workforce management platform for tracking attendance, leave and staff records — built to give organizations clear, reliable people operations.',
     category: 'HR & Workforce',
     icon: Fingerprint,
+    accent: 'emerald',
     featured: true,
   },
   {
@@ -33,6 +45,7 @@ export const products: Product[] = [
       'Financial management tools designed to help organizations track, organize and understand their money with clarity.',
     category: 'Finance',
     icon: Wallet,
+    accent: 'sky',
   },
   {
     id: 'softfx',
@@ -42,6 +55,7 @@ export const products: Product[] = [
       'A foreign exchange and financial technology platform connecting currency operations with modern digital workflows.',
     category: 'Fintech',
     icon: RefreshCcw,
+    accent: 'violet',
   },
   {
     id: 'travelpro',
@@ -51,6 +65,7 @@ export const products: Product[] = [
       'A travel management platform for organizing bookings, itineraries and travel operations in one place.',
     category: 'Travel',
     icon: Plane,
+    accent: 'cyan',
   },
   {
     id: 'raac',
@@ -60,6 +75,7 @@ export const products: Product[] = [
       'A digital platform built by Softlink Solutions to serve its community of users with focused, practical tools.',
     category: 'Platform',
     icon: LayoutGrid,
+    accent: 'teal',
   },
   {
     id: 'kaariye',
@@ -69,6 +85,7 @@ export const products: Product[] = [
       'A digital software platform developed by Softlink Solutions, designed around real user needs.',
     category: 'Platform',
     icon: LayoutGrid,
+    accent: 'amber',
   },
   {
     id: 'rola-cafe',
@@ -78,6 +95,7 @@ export const products: Product[] = [
       'A business management solution for café operations — ordering, management and day-to-day workflows.',
     category: 'Hospitality',
     icon: Coffee,
+    accent: 'orange',
   },
   {
     id: 'soft-truck-ai',
@@ -87,6 +105,7 @@ export const products: Product[] = [
       'An intelligent transport and logistics solution applying AI concepts to fleet and shipment management.',
     category: 'Logistics',
     icon: Truck,
+    accent: 'rose',
     featured: true,
   },
 ]
