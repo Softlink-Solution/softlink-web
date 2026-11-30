@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, CalendarDays } from 'lucide-react'
+import { ArrowRight, CalendarDays, X } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
-import { articles, articleCategories, type ArticleCategory } from '../../config/articles'
+import { articles, articleCategories, type Article, type ArticleCategory } from '../../config/articles'
 
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', {
@@ -14,50 +14,88 @@ function formatDate(iso: string) {
 }
 
 const CATEGORY_STYLES: Record<ArticleCategory, string> = {
-  'Software Engineering': 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-  Cybersecurity: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-  'Business Automation': 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-  'SaaS Technology': 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
-  'Digital Transformation': 'bg-teal-500/10 text-teal-600 dark:text-teal-400',
+  'Software Engineering': 'bg-blue-500/90 text-white',
+  Cybersecurity: 'bg-emerald-500/90 text-white',
+  'Business Automation': 'bg-amber-500/90 text-white',
+  'SaaS Technology': 'bg-violet-500/90 text-white',
+  'Digital Transformation': 'bg-teal-500/90 text-white',
 }
 
-function ArticleCard({ article, onOpen }: { article: (typeof articles)[number]; onOpen: (a: (typeof articles)[number]) => void }) {
+function ArticleCard({ article, onOpen }: { article: Article; onOpen: (a: Article) => void }) {
   return (
-    <article className="card-surface group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-glow">
-      <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-brand-navy via-brand-navy-2 to-brand-navy-3">
-        <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
-        <span className="relative text-4xl font-black tracking-tight text-white/10 transition-colors duration-300 group-hover:text-emerald-400/20">
-          {article.title.charAt(0)}
-        </span>
-        <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold ${CATEGORY_STYLES[article.category]}`}>
+    <motion.article
+      layout
+      className="card-surface group flex h-full cursor-pointer flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-500/40 hover:shadow-glow"
+      onClick={() => onOpen(article)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onOpen(article)
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Read article: ${article.title}`}
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+    >
+      <div className="relative h-48 overflow-hidden">
+        <img
+          src={article.image}
+          alt={article.imageAlt}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/10 to-transparent"
+        />
+        <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${CATEGORY_STYLES[article.category]}`}>
           {article.category}
         </span>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <time dateTime={article.date} className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-500">
+        <time
+          dateTime={article.date}
+          className="absolute bottom-3 left-4 flex items-center gap-1.5 text-xs font-medium text-white/90"
+        >
           <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
           {formatDate(article.date)}
         </time>
-        <h3 className="mt-3 font-semibold leading-snug text-slate-900 dark:text-white">
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-semibold leading-snug text-slate-900 transition-colors group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
           {article.title}
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           {article.summary}
         </p>
-        <button
-          type="button"
-          onClick={() => onOpen(article)}
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-500 dark:text-emerald-400"
-        >
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
           Read more
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        </button>
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
+        </span>
       </div>
-    </article>
+    </motion.article>
   )
 }
 
-function ArticleModal({ article, onClose }: { article: (typeof articles)[number]; onClose: () => void }) {
+function ArticleModal({ article, onClose }: { article: Article; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [onClose])
+
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -68,35 +106,71 @@ function ArticleModal({ article, onClose }: { article: (typeof articles)[number]
       aria-modal="true"
       aria-labelledby="article-modal-title"
     >
-      <div className="absolute inset-0 bg-brand-navy/70 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-brand-navy/75 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 12 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="card-surface relative max-h-[85vh] w-full max-w-2xl overflow-y-auto p-8"
+        initial={{ opacity: 0, y: 32, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 16, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+        className="card-surface relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden"
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close article"
-          className="absolute right-4 top-4 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-white/10 dark:hover:text-white"
-        >
-          Close
-        </button>
-        <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${CATEGORY_STYLES[article.category]}`}>
-          {article.category}
-        </span>
-        <h3 id="article-modal-title" className="mt-4 pr-16 text-2xl font-bold leading-tight text-slate-900 dark:text-white">
-          {article.title}
-        </h3>
-        <time dateTime={article.date} className="mt-2 block text-sm text-slate-500 dark:text-slate-500">
-          {formatDate(article.date)}
-        </time>
-        <div className="mt-6 space-y-4">
-          {article.body.map((para, i) => (
-            <p key={i} className="leading-relaxed text-slate-600 dark:text-slate-400">{para}</p>
-          ))}
+        {/* hero image */}
+        <div className="relative h-52 shrink-0 overflow-hidden sm:h-60">
+          <img
+            src={article.image}
+            alt={article.imageAlt}
+            className="h-full w-full object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-navy-2 via-brand-navy-2/30 to-transparent" />
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close article"
+            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition-colors hover:bg-black/60"
+          >
+            <X className="h-4.5 w-4.5 h-[18px] w-[18px]" aria-hidden="true" />
+          </button>
+          <div className="absolute bottom-4 left-6 right-6">
+            <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${CATEGORY_STYLES[article.category]}`}>
+              {article.category}
+            </span>
+          </div>
+        </div>
+
+        {/* body */}
+        <div className="flex-1 overflow-y-auto p-7 sm:p-9">
+          <h3 id="article-modal-title" className="text-2xl font-bold leading-tight text-slate-900 dark:text-white">
+            {article.title}
+          </h3>
+          <div className="mt-3 flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+            <time dateTime={article.date} className="flex items-center gap-1.5">
+              <CalendarDays className="h-4 w-4" aria-hidden="true" />
+              {formatDate(article.date)}
+            </time>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <span>Softlink Solutions</span>
+          </div>
+          <div className="mt-6 space-y-4">
+            {article.body.map((para, i) => (
+              <p key={i} className="leading-relaxed text-slate-600 dark:text-slate-400">
+                {para}
+              </p>
+            ))}
+          </div>
+          <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-6 dark:border-white/10">
+            <p className="text-sm text-slate-500 dark:text-slate-500">
+              Engineering insights from the Softlink team.
+            </p>
+            <a
+              href="#contact"
+              onClick={onClose}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-500 dark:text-emerald-400"
+            >
+              Discuss this topic
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </motion.div>
     </motion.div>
@@ -105,7 +179,7 @@ function ArticleModal({ article, onClose }: { article: (typeof articles)[number]
 
 export function Insights() {
   const [filter, setFilter] = useState<ArticleCategory | 'All'>('All')
-  const [active, setActive] = useState<(typeof articles)[number] | null>(null)
+  const [active, setActive] = useState<Article | null>(null)
 
   const visible = filter === 'All' ? articles : articles.filter((a) => a.category === filter)
 
@@ -139,16 +213,7 @@ export function Insights() {
         <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visible.map((a) => (
-              <motion.div
-                key={a.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3 }}
-              >
-                <ArticleCard article={a} onOpen={setActive} />
-              </motion.div>
+              <ArticleCard key={a.id} article={a} onOpen={setActive} />
             ))}
           </AnimatePresence>
         </motion.div>
