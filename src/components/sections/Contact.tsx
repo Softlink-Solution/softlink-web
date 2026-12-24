@@ -1,6 +1,7 @@
 import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
+import { ContactForm } from './ContactForm'
 import { company } from '../../config/company'
 
 export function Contact() {
@@ -64,32 +65,31 @@ export function Contact() {
           </div>
 
           <Reveal delay={0.2}>
-            <div className="glow-border relative rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent p-8 sm:p-10">
+            <div className="glow-border relative rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent p-6 sm:p-8">
               <h3 className="text-xl font-bold text-white">Start a conversation</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                Tell us about your project or challenge. The fastest way to reach our team is a
-                call or WhatsApp message — we respond to every serious inquiry.
+                Tell us about your project or challenge and we'll get back to you.
               </p>
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a href={company.phoneHref} className="btn-primary flex-1">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Call {company.phone}
-                </a>
-                <a
-                  href={company.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost flex-1 !border-white/20 !text-white hover:!border-emerald-400 hover:!text-emerald-400"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp Us
-                </a>
+              <div className="mt-6">
+                <ContactForm />
               </div>
-              <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="text-sm font-medium text-slate-300">
-                  Prefer email? Contact details are listed in the footer — an official email
-                  address will be published here once confirmed.
-                </p>
+              <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-slate-500">Prefer to talk first?</p>
+                <div className="flex gap-3">
+                  <a href={company.phoneHref} className="btn-ghost !border-white/20 !px-4 !py-2 !text-xs !text-white hover:!border-emerald-400 hover:!text-emerald-400">
+                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                    Call
+                  </a>
+                  <a
+                    href={company.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost !border-white/20 !px-4 !py-2 !text-xs !text-white hover:!border-emerald-400 hover:!text-emerald-400"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
           </Reveal>
