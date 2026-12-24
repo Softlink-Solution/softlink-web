@@ -39,10 +39,10 @@ const fieldVariants: Variants = {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/[0.04] py-3 pl-11 pr-4 text-sm text-white placeholder:text-slate-500 transition-all duration-300 focus:border-emerald-400/60 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-emerald-500/20'
+  'w-full rounded-xl border border-ink/10 bg-white py-3 pl-11 pr-4 text-sm text-ink placeholder:text-slate-400 transition-all duration-300 focus:border-mint-500 focus:outline-none focus:ring-2 focus:ring-mint-500/20'
 
 const selectClass =
-  'w-full appearance-none rounded-xl border border-white/10 bg-white/[0.04] py-3 pl-11 pr-10 text-sm text-white transition-all duration-300 focus:border-emerald-400/60 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-emerald-500/20 [&>option]:bg-brand-navy-2 [&>option]:text-white'
+  'w-full appearance-none rounded-xl border border-ink/10 bg-white py-3 pl-11 pr-10 text-sm text-ink transition-all duration-300 focus:border-mint-500 focus:outline-none focus:ring-2 focus:ring-mint-500/20 [&>option]:bg-white [&>option]:text-ink'
 
 function Field({
   id,
@@ -59,11 +59,11 @@ function Field({
 }) {
   return (
     <motion.div variants={fieldVariants} className={className}>
-      <label htmlFor={id} className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-400">
+      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-slate-500">
         {label}
       </label>
       <div className="relative">
-        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">
+        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">
           {icon}
         </span>
         {children}
@@ -116,17 +116,17 @@ export function ContactForm() {
         className="flex flex-col items-center py-10 text-center"
         role="status"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint-50 text-mint-600 ring-1 ring-mint-500/30">
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </span>
-        <h3 className="mt-5 text-xl font-bold text-white">Message sent</h3>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
+        <h3 className="mt-5 font-display text-xl font-bold text-ink">Message sent</h3>
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-600">
           Thanks for reaching out — we've received your message and will get back to you shortly.
         </p>
         <button
           type="button"
           onClick={() => setStatus('idle')}
-          className="btn-ghost mt-6 !border-white/20 !text-white hover:!border-emerald-400 hover:!text-emerald-400"
+          className="btn-ghost mt-6"
         >
           Send another message
         </button>
@@ -163,7 +163,7 @@ export function ContactForm() {
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
         </Field>
         <Field id="cf-budget" label="Budget range" icon={<Wallet className="h-4 w-4" />}>
           <select id="cf-budget" name="budget" defaultValue="" className={selectClass}>
@@ -172,7 +172,7 @@ export function ContactForm() {
               <option key={b} value={b}>{b}</option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
         </Field>
         <Field id="cf-project-type" label="Project type" icon={<ClipboardList className="h-4 w-4" />} className="sm:col-span-2">
           <select id="cf-project-type" name="projectType" defaultValue="" className={selectClass}>
@@ -181,7 +181,7 @@ export function ContactForm() {
               <option key={t} value={t}>{t}</option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
         </Field>
         <Field id="cf-message" label="Message *" icon={<MessageSquareText className="h-4 w-4" />} className="sm:col-span-2">
           <textarea
@@ -210,7 +210,7 @@ export function ContactForm() {
         <motion.p
           initial={reduce ? false : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+          className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-600"
           role="alert"
         >
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function ContactForm() {
             </>
           )}
         </button>
-        <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-slate-400">
           <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
           We typically respond within one business day.
         </p>

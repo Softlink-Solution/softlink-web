@@ -1,8 +1,11 @@
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ContactForm } from './ContactForm'
 import { company } from '../../config/company'
+
+const chip =
+  'flex h-11 w-11 items-center justify-center rounded-xl bg-mint-500/10 text-mint-400 ring-1 ring-mint-500/20'
 
 export function Contact() {
   return (
@@ -10,7 +13,7 @@ export function Contact() {
       <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-50" />
       <div
         aria-hidden="true"
-        className="absolute -top-32 left-1/2 h-96 w-[50rem] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-[110px]"
+        className="absolute -top-32 left-1/2 h-96 w-[50rem] -translate-x-1/2 rounded-full bg-mint-500/15 blur-[110px]"
       />
       <div className="container-x relative">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
@@ -25,38 +28,49 @@ export function Contact() {
             <Reveal delay={0.15}>
               <ul className="mt-8 space-y-4">
                 <li className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+                  <span className={chip}>
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500">Phone</p>
-                    <a href={company.phoneHref} className="font-semibold text-white transition-colors hover:text-emerald-400">
+                    <p className="text-xs font-medium text-slate-500">Phone</p>
+                    <a href={company.phoneHref} className="font-semibold text-white transition-colors hover:text-mint-400">
                       {company.phone}
                     </a>
                   </div>
                 </li>
                 <li className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+                  <span className={chip}>
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500">WhatsApp</p>
+                    <p className="text-xs font-medium text-slate-500">WhatsApp</p>
                     <a
                       href={company.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-white transition-colors hover:text-emerald-400"
+                      className="font-semibold text-white transition-colors hover:text-mint-400"
                     >
                       Chat with us on WhatsApp
                     </a>
                   </div>
                 </li>
                 <li className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+                  <span className={chip}>
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Email</p>
+                    <a href={`mailto:${company.email}`} className="font-semibold text-white transition-colors hover:text-mint-400">
+                      {company.email}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-center gap-4">
+                  <span className={chip}>
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500">Location</p>
+                    <p className="text-xs font-medium text-slate-500">Location</p>
                     <p className="font-semibold text-white">{company.location}</p>
                   </div>
                 </li>
@@ -65,18 +79,18 @@ export function Contact() {
           </div>
 
           <Reveal delay={0.2}>
-            <div className="glow-border relative rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-white">Start a conversation</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            <div className="glow-border relative rounded-3xl bg-white p-6 shadow-card sm:p-8">
+              <h3 className="font-display text-xl font-bold text-ink">Start a conversation</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 Tell us about your project or challenge and we'll get back to you.
               </p>
               <div className="mt-6">
                 <ContactForm />
               </div>
-              <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-slate-500">Prefer to talk first?</p>
+              <div className="mt-6 flex flex-col gap-3 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-slate-500 dark:text-slate-500">Prefer to talk first?</p>
                 <div className="flex gap-3">
-                  <a href={company.phoneHref} className="btn-ghost !border-white/20 !px-4 !py-2 !text-xs !text-white hover:!border-emerald-400 hover:!text-emerald-400">
+                  <a href={company.phoneHref} className="btn-ghost !px-4 !py-2 !text-xs">
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                     Call
                   </a>
@@ -84,7 +98,7 @@ export function Contact() {
                     href={company.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-ghost !border-white/20 !px-4 !py-2 !text-xs !text-white hover:!border-emerald-400 hover:!text-emerald-400"
+                    className="btn-ghost !px-4 !py-2 !text-xs"
                   >
                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                     WhatsApp
