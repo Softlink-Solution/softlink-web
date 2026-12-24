@@ -50,6 +50,7 @@ export function ParticleNetwork({ className = '' }: { className?: string }) {
     }
 
     const tick = () => {
+      const dark = document.documentElement.classList.contains('dark')
       ctx.clearRect(0, 0, w, h)
       for (const p of particles) {
         p.x += p.vx
@@ -65,7 +66,9 @@ export function ParticleNetwork({ className = '' }: { className?: string }) {
           const dy = a.y - b.y
           const d = Math.hypot(dx, dy)
           if (d < LINK_DIST) {
-            ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - d / LINK_DIST) * 0.28})`
+            ctx.strokeStyle = dark
+              ? `rgba(63, 207, 159, ${(1 - d / LINK_DIST) * 0.28})`
+              : `rgba(15, 127, 93, ${(1 - d / LINK_DIST) * 0.22})`
             ctx.lineWidth = 1
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
@@ -75,7 +78,9 @@ export function ParticleNetwork({ className = '' }: { className?: string }) {
         }
       }
       for (const p of particles) {
-        ctx.fillStyle = `rgba(110, 231, 183, ${0.25 + p.r * 0.25})`
+        ctx.fillStyle = dark
+          ? `rgba(127, 227, 184, ${0.25 + p.r * 0.25})`
+          : `rgba(15, 127, 93, ${0.18 + p.r * 0.18})`
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
         ctx.fill()
