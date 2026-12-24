@@ -8,14 +8,14 @@
     scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-surface-light text-slate-800 dark:bg-brand-navy dark:text-slate-200 antialiased;
+    @apply bg-paper text-ink dark:bg-brand-navy dark:text-slate-200 antialiased;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
   ::selection {
-    @apply bg-emerald-400/30;
+    @apply bg-mint-300/40;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-emerald-500 ring-offset-2 ring-offset-white dark:ring-offset-brand-navy;
+    @apply outline-none ring-2 ring-mint-500 ring-offset-2 ring-offset-paper dark:ring-offset-brand-navy;
   }
 }
 
@@ -27,39 +27,39 @@
     @apply py-20 sm:py-24 lg:py-28;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-emerald-600 dark:text-emerald-400;
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-mint-600 dark:text-mint-400;
   }
   .section-title {
-    @apply text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl;
+    @apply font-display text-3xl font-bold tracking-tight text-ink dark:text-white sm:text-4xl lg:text-5xl;
   }
   .section-subtitle {
     @apply mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg;
   }
   .card-surface {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card dark:border-white/10 dark:bg-brand-navy-2 dark:shadow-card-dark;
+    @apply rounded-2xl border border-ink/10 bg-white shadow-card dark:border-white/10 dark:bg-brand-navy-2 dark:shadow-card-dark;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-emerald-600 hover:shadow-glow active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-mint-500 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:bg-mint-400 hover:shadow-glow active:scale-[0.98];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition-all duration-300 hover:border-emerald-500 hover:text-emerald-600 dark:border-white/20 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:border-mint-500 hover:text-mint-600 dark:border-white/20 dark:text-slate-200 dark:hover:border-mint-400 dark:hover:text-mint-400;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-300 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-mint-600 via-mint-500 to-teal-400 bg-clip-text text-transparent;
   }
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgba(10, 27, 51, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 27, 51, 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
   }
   .bg-grid-light {
     background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(10, 27, 51, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 27, 51, 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 }
@@ -101,7 +101,7 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 70%, rgba(16, 185, 129, 0.6) 85%, transparent 100%);
+  background: conic-gradient(from var(--angle), transparent 70%, rgba(32, 190, 140, 0.65) 85%, transparent 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;

@@ -6,13 +6,9 @@ const STORAGE_KEY = 'softlink-theme'
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'dark'
+    if (typeof window === 'undefined') return 'light'
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    return stored === 'light' || stored === 'dark'
-      ? stored
-      : document.documentElement.classList.contains('dark')
-        ? 'dark'
-        : 'light'
+    return stored === 'light' || stored === 'dark' ? stored : 'light'
   })
 
   useEffect(() => {
