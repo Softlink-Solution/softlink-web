@@ -14,11 +14,11 @@ function formatDate(iso: string) {
 }
 
 const CATEGORY_STYLES: Record<ArticleCategory, string> = {
-  'Software Engineering': 'bg-blue-500/90 text-white',
-  Cybersecurity: 'bg-emerald-500/90 text-white',
-  'Business Automation': 'bg-amber-500/90 text-white',
-  'SaaS Technology': 'bg-violet-500/90 text-white',
-  'Digital Transformation': 'bg-teal-500/90 text-white',
+  'Software Engineering': 'bg-mint-500 text-ink',
+  Cybersecurity: 'bg-mint-500 text-ink',
+  'Business Automation': 'bg-mint-500 text-ink',
+  'SaaS Technology': 'bg-mint-500 text-ink',
+  'Digital Transformation': 'bg-mint-500 text-ink',
 }
 
 function ArticleCard({ article, onOpen }: { article: Article; onOpen: (a: Article) => void }) {
@@ -64,7 +64,7 @@ function ArticleCard({ article, onOpen }: { article: Article; onOpen: (a: Articl
         </time>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-semibold leading-snug text-slate-900 transition-colors group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+        <h3 className="font-display font-semibold leading-snug text-ink transition-colors group-hover:text-mint-600 dark:text-white dark:group-hover:text-mint-400">
           {article.title}
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -140,7 +140,7 @@ function ArticleModal({ article, onClose }: { article: Article; onClose: () => v
 
         {/* body */}
         <div className="flex-1 overflow-y-auto p-7 sm:p-9">
-          <h3 id="article-modal-title" className="text-2xl font-bold leading-tight text-slate-900 dark:text-white">
+          <h3 id="article-modal-title" className="font-display text-2xl font-bold leading-tight text-ink dark:text-white">
             {article.title}
           </h3>
           <div className="mt-3 flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
@@ -201,8 +201,8 @@ export function Insights() {
                 aria-pressed={filter === cat}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
                   filter === cat
-                    ? 'bg-emerald-500 text-white shadow-glow'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-emerald-500/50 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-emerald-400'
+                    ? 'bg-mint-500 text-ink shadow-glow'
+                    : 'border border-ink/15 bg-white text-ink/70 hover:border-mint-500/60 hover:text-mint-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-mint-400'
                 }`}
               >
                 {cat}

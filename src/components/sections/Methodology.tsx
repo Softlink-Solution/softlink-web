@@ -78,10 +78,10 @@ export function Methodology() {
                     <stage.icon className="h-6 w-6 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                   </div>
                 </motion.div>
-                <span className="mt-4 text-xs font-bold tracking-widest text-emerald-600 dark:text-emerald-400">
+                <span className="mt-4 font-display text-sm font-bold text-mint-600 dark:text-mint-400">
                   {stage.number}
                 </span>
-                <h3 className="mt-1 font-semibold text-slate-900 dark:text-white">{stage.title}</h3>
+                <h3 className="mt-1 font-display font-semibold text-ink dark:text-white">{stage.title}</h3>
                 <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {stage.description}
                 </p>

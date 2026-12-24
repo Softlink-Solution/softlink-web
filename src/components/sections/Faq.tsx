@@ -23,8 +23,8 @@ function FaqItem({
       <div
         className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
           open
-            ? 'border-emerald-500/40 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06]'
-            : 'border-slate-200 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20'
+            ? 'border-mint-500/40 bg-mint-50 dark:bg-mint-500/[0.06]'
+            : 'border-ink/10 bg-white hover:border-ink/20 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20'
         }`}
       >
         <h3>
@@ -44,8 +44,8 @@ function FaqItem({
               transition={{ duration: 0.25 }}
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
                 open
-                  ? 'bg-emerald-500 text-white'
-                  : 'bg-slate-100 text-slate-500 group-hover:bg-emerald-500/10 dark:bg-white/5 dark:text-slate-400'
+                  ? 'bg-mint-500 text-ink'
+                  : 'bg-ink/5 text-ink/50 group-hover:bg-mint-50 group-hover:text-mint-600 dark:bg-white/5 dark:text-slate-400'
               }`}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function Faq() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search questions…"
                     aria-label="Search FAQ questions"
-                    className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 placeholder:text-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500"
+                    className="w-full rounded-xl border border-ink/10 bg-white py-3 pl-11 pr-4 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-mint-500 focus:outline-none focus:ring-2 focus:ring-mint-500/30 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500"
                   />
                 </div>
               </Reveal>
@@ -134,18 +134,18 @@ export function Faq() {
                   <div className="mt-5 space-y-3">
                     <a
                       href={company.phoneHref}
-                      className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-emerald-400"
+                      className="flex items-center gap-3 rounded-xl border border-ink/10 px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-mint-500/50 hover:text-mint-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-mint-400"
                     >
-                      <Phone className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                      <Phone className="h-4 w-4 text-mint-500" aria-hidden="true" />
                       {company.phone}
                     </a>
                     <a
                       href={company.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-emerald-400"
+                      className="flex items-center gap-3 rounded-xl border border-ink/10 px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-mint-500/50 hover:text-mint-600 dark:border-white/10 dark:text-slate-200 dark:hover:text-mint-400"
                     >
-                      <MessageCircle className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                      <MessageCircle className="h-4 w-4 text-mint-500" aria-hidden="true" />
                       WhatsApp us
                     </a>
                   </div>
