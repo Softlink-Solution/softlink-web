@@ -146,7 +146,7 @@ function StillVisual() {
     <Visual>
       <rect x={232} y={162} width={96} height={96} rx={22} fill="var(--cine-surface)" stroke="var(--cine-mint)" strokeWidth={2} />
       <foreignObject x={256} y={186} width={48} height={48}>
-        <img src="/main-icon.png" alt="" width={48} height={48} aria-hidden="true" />
+        <img src="/favicon.png" alt="" width={48} height={48} aria-hidden="true" />
       </foreignObject>
     </Visual>
   )

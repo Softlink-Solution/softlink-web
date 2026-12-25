@@ -19,7 +19,7 @@ export function MobileIndustries() {
               className="card-surface flex h-full flex-col items-start p-4 transition-all duration-300 active:border-mint-500/50"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint-50 text-mint-600 ring-1 ring-mint-500/20 transition-colors active:bg-mint-500 active:text-ink dark:bg-mint-500/10 dark:text-mint-400 dark:active:text-ink">
-                <img src="/main-icon.png" alt="" className="h-5 w-5" aria-hidden="true" />
+                <img src="/favicon.png" alt="" className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-3 font-display text-sm font-semibold leading-snug text-ink dark:text-white">
                 {ind.name}

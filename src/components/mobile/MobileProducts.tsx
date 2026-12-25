@@ -16,7 +16,7 @@ function ProductSheet({ product, onClose }: { product: Product; onClose: () => v
       <div className={`h-1.5 w-full rounded-full bg-gradient-to-r ${accent.bar}`} aria-hidden="true" />
       <div className="mt-5 flex items-center gap-4">
         <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${accent.icon} ring-1`}>
-          <img src="/main-icon.png" alt="" className="h-7 w-7" aria-hidden="true" />
+          <img src="/favicon.png" alt="" className="h-7 w-7" aria-hidden="true" />
         </div>
         <div>
           <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${accent.chip}`}>
