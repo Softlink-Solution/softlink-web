@@ -6,6 +6,7 @@ import { ThemeToggle } from '../ui/ThemeToggle'
 import { navLinks } from '../../config/navigation'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useActiveSection } from '../../hooks/useActiveSection'
+import { MobileDrawer } from './MobileDrawer'
 
 const sectionIds = navLinks.map((l) => l.href.slice(1))
 
@@ -14,20 +15,17 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const active = useActiveSection(sectionIds)
 
+  // Device back button handler
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
+    const onPopState = (e: PopStateEvent) => {
+      if (open) {
+        e.preventDefault()
+        setOpen(false)
+      }
     }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
   }, [open])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
 
   return (
     <header
@@ -78,57 +76,38 @@ export function Header() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="mobile-drawer"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-mint-500 active:scale-90 dark:border-white/15 dark:text-slate-200"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-mint-500 active:scale-90 dark:border-white/15 dark:text-slate-200"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              {open ? (
+                <motion.div
+                  key="close"
+                  initial={{ rotate: -90, scale: 0 }}
+                  animate={{ rotate: 0, scale: 1 }}
+                  exit={{ rotate: 90, scale: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <X className="h-5 w-5" />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="menu"
+                  initial={{ rotate: 90, scale: 0 }}
+                  animate={{ rotate: 0, scale: 1 }}
+                  exit={{ rotate: -90, scale: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Menu className="h-5 w-5" />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </button>
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="overflow-hidden border-t border-ink/10 bg-paper/95 backdrop-blur-xl dark:border-white/10 dark:bg-brand-navy/95 lg:hidden"
-          >
-            <ul className="container-x flex flex-col gap-1 py-4">
-              {navLinks.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={active === link.href.slice(1) ? 'true' : undefined}
-                    className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                      active === link.href.slice(1)
-                        ? 'bg-mint-50 text-mint-700 dark:bg-mint-500/10 dark:text-mint-400'
-                        : 'text-ink/80 hover:bg-ink/5 dark:text-slate-300 dark:hover:bg-white/5'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
-              <li className="pt-2">
-                <a href="#contact" onClick={() => setOpen(false)} className="btn-primary w-full">
-                  Talk to Our Team
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileDrawer open={open} onClose={() => setOpen(false)} />
     </header>
   )
 }
