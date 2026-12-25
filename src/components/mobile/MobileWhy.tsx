@@ -33,7 +33,7 @@ export function MobileWhy() {
             <div key={item.title} className="why-tree__item">
               <span className="why-tree__node" aria-hidden="true" />
               <span className="why-tree__icon" aria-hidden="true">
-                <item.icon className="h-5 w-5" />
+                <img src="/main-icon.png" alt="" className="h-5 w-5" />
               </span>
               <div className="min-w-0">
                 <h3 className="why-tree__title">{item.title}</h3>

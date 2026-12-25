@@ -60,7 +60,7 @@ export function MobileContact() {
             const inner = (
               <>
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mint-500/10 text-mint-400 ring-1 ring-mint-500/20">
-                  <row.icon className="h-5 w-5" aria-hidden="true" />
+                  <img src="/main-icon.png" alt="" className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-500">

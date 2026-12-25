@@ -65,7 +65,7 @@ function ServiceModal({ service, onClose }: { service: Service; onClose: () => v
         <div className="p-8">
           <div className="flex items-center gap-4">
             <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${MINT.icon} ring-1 backdrop-blur`}>
-              <service.icon className="h-7 w-7" aria-hidden="true" />
+              <img src="/main-icon.png" alt="" className="h-7 w-7" aria-hidden="true" />
             </div>
             <span className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${MINT.chip}`}>
               Service
@@ -154,7 +154,7 @@ function ServiceTabs({
               />
             )}
             <span className="svc-tab__icon" aria-hidden="true">
-              <s.icon className="h-4 w-4" />
+              <img src="/main-icon.png" alt="" className="h-4 w-4" />
             </span>
             <span className="svc-tab__title">{s.title}</span>
           </button>

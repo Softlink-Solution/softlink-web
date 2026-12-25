@@ -15,7 +15,7 @@ function ServiceSheet({ service, onClose }: { service: Service; onClose: () => v
       <div className={`h-1.5 w-full rounded-full bg-gradient-to-r ${accent.bar}`} aria-hidden="true" />
       <div className="mt-5 flex items-center gap-4">
         <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${accent.icon} ring-1`}>
-          <service.icon className="h-7 w-7" aria-hidden="true" />
+          <img src="/main-icon.png" alt="" className="h-7 w-7" aria-hidden="true" />
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${accent.chip}`}>
           Service
@@ -66,7 +66,7 @@ function ServiceAccordionItem({
         onClick={onToggle}
       >
         <span className="svc-acc__icon" aria-hidden="true">
-          <service.icon className="h-4 w-4" />
+          <img src="/main-icon.png" alt="" className="h-4 w-4" />
         </span>
         <span className="svc-acc__title">{service.title}</span>
         <ChevronDown className="svc-acc__chev h-4 w-4" aria-hidden="true" />

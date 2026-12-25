@@ -282,7 +282,7 @@ export function MobileFooter() {
                 : {})}
               className="flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-ink/10 bg-white px-1 py-3 text-ink transition-all duration-200 hover:border-mint-500/50 active:scale-[0.96] dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200"
             >
-              <a.icon className="h-5 w-5 text-mint-600 dark:text-mint-400" aria-hidden="true" />
+              <img src="/main-icon.png" alt="" className="h-5 w-5 text-mint-600 dark:text-mint-400" aria-hidden="true" />
               <span className="text-[10px] font-semibold leading-tight">{a.label}</span>
             </a>
           ))}

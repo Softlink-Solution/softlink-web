@@ -141,13 +141,12 @@ function EnterpriseVisual() {
   )
 }
 
-function StillVisual({ service }: { service: Service }) {
-  const I = service.icon
+function StillVisual() {
   return (
     <Visual>
       <rect x={232} y={162} width={96} height={96} rx={22} fill="var(--cine-surface)" stroke="var(--cine-mint)" strokeWidth={2} />
       <foreignObject x={256} y={186} width={48} height={48}>
-        <I size={48} color="var(--cine-mint)" strokeWidth={1.6} aria-hidden="true" />
+        <img src="/main-icon.png" alt="" width={48} height={48} aria-hidden="true" />
       </foreignObject>
     </Visual>
   )
@@ -161,5 +160,5 @@ const ANIMATED: Record<string, () => React.ReactElement> = {
 
 export function ServiceVisual({ service }: { service: Service }) {
   const Animated = ANIMATED[service.id]
-  return Animated ? <Animated /> : <StillVisual service={service} />
+  return Animated ? <Animated /> : <StillVisual />
 }
