@@ -4,10 +4,10 @@
 
 | Token | Value | Use |
 |---|---|---|
-| brand.emerald | `#10B981` | Primary accent, CTAs, highlights |
-| brand.emerald-dark | `#059669` | Hover/gradient depth |
-| brand.navy | `#071322` | Dark theme base, hero, footer |
-| brand.navy-2 | `#0F172A` | Elevated dark surfaces |
+| brand.emerald | `#0EC276` | Primary accent, CTAs, highlights |
+| brand.emerald-dark | `#0BA85F` | Hover/gradient depth |
+| brand.navy | `#002858` | Dark theme base, hero, footer |
+| brand.navy-2 | `#0A3D74` | Elevated dark surfaces |
 | surface.light | `#F8FAFC` | Light theme background |
 | slate text | `#475569` / slate-800 | Body text (light) |
 

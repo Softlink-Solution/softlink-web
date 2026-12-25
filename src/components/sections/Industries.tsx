@@ -4,8 +4,20 @@ import { industries } from '../../config/industries'
 
 export function Industries() {
   return (
-    <section id="industries" className="section-pad bg-white dark:bg-brand-navy-2/40" aria-labelledby="industries-heading">
-      <div className="container-x">
+    <section id="industries" className="ind-cine section-pad relative overflow-hidden bg-white" aria-labelledby="industries-heading">
+      {/* curved wipe — animated by section-transitions.ts on scroll */}
+      <svg className="ind-wipe" viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ind-wipe-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" style={{ stopColor: 'var(--cine-mint)' }} stopOpacity="0" />
+            <stop offset="45%" style={{ stopColor: 'var(--cine-mint)' }} stopOpacity=".5" />
+            <stop offset="100%" style={{ stopColor: 'var(--cine-blue)' }} stopOpacity=".4" />
+          </linearGradient>
+        </defs>
+        <path d="M-80 320 C 320 40, 1120 40, 1520 320" stroke="url(#ind-wipe-grad)" strokeWidth="150" strokeLinecap="round" opacity=".55" />
+        <path d="M-80 320 C 320 40, 1120 40, 1520 320" stroke="url(#ind-wipe-grad)" strokeWidth="26" strokeLinecap="round" opacity=".8" />
+      </svg>
+      <div className="container-x relative">
         <SectionHeading
           eyebrow="Industries"
           title="Experience across sectors"

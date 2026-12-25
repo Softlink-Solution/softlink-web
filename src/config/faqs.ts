@@ -47,6 +47,6 @@ export const faqs: Faq[] = [
   {
     question: 'How can I contact Softlink Solutions?',
     answer:
-      'You can reach us at +252 63 8002211, via WhatsApp at wa.me/252638002211, or through the contact section on this website. We are based in Hargeisa, Somaliland and serve clients locally and internationally.',
+      'You can reach us at +252 63 8002211, via WhatsApp at wa.me/252638002211, by email at info@softlinksolution.org, or through the contact section on this website. We are based in Hargeisa, Somaliland and serve clients locally and internationally.',
   },
 ]

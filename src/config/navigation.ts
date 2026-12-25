@@ -1,19 +1,19 @@
+import { Home, Info, Layers, Package, Globe, BookOpen, MessageSquare } from 'lucide-react'
+
 export interface NavLink {
   label: string
   href: string
+  icon: React.ComponentType<{ className?: string }>
 }
 
 export const navLinks: NavLink[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Products', href: '#products' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '#home', icon: Home },
+  { label: 'About', href: '#about', icon: Info },
+  { label: 'Services', href: '#services', icon: Layers },
+  { label: 'Products', href: '#products', icon: Package },
+  { label: 'Industries', href: '#industries', icon: Globe },
+  { label: 'Insights', href: '#insights', icon: BookOpen },
+  { label: 'Contact', href: '#contact', icon: MessageSquare },
 ]
 
-export const announcement = {
-  text: 'Softlink Solutions — engineering intelligent software and digital platforms in Hargeisa, Somaliland.',
-  href: '#contact',
-}
+

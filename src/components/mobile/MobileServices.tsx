@@ -1,12 +1,12 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, MessageCircle } from 'lucide-react'
-import { Reveal } from '../ui/Reveal'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
 import { MSection, MHeading } from './bits'
 import { MobileSheet } from './Sheet'
 import { ACCENTS } from './accents'
 import { company } from '../../config/company'
 import { services, type Service } from '../../config/services'
+import { ServiceVisual } from '../services/ServiceVisual'
 
 function ServiceSheet({ service, onClose }: { service: Service; onClose: () => void }) {
   const accent = ACCENTS[service.accent]
@@ -45,57 +45,105 @@ function ServiceSheet({ service, onClose }: { service: Service; onClose: () => v
   )
 }
 
+function ServiceAccordionItem({
+  service,
+  open,
+  onToggle,
+  onLearnMore,
+}: {
+  service: Service
+  open: boolean
+  onToggle: () => void
+  onLearnMore: () => void
+}) {
+  return (
+    <div className={`svc-acc__item${open ? ' is-open' : ''}`}>
+      <button
+        type="button"
+        className="svc-acc__btn"
+        aria-expanded={open}
+        aria-controls={`svc-acc-${service.id}`}
+        onClick={onToggle}
+      >
+        <span className="svc-acc__icon" aria-hidden="true">
+          <service.icon className="h-4 w-4" />
+        </span>
+        <span className="svc-acc__title">{service.title}</span>
+        <ChevronDown className="svc-acc__chev h-4 w-4" aria-hidden="true" />
+      </button>
+      <div
+        id={`svc-acc-${service.id}`}
+        className="svc-acc__panel"
+        role="region"
+        aria-hidden={!open}
+      >
+        <div className="svc-acc__panel-inner">
+          <div className="svc-acc__body">
+            <p className="svc-acc__desc">{service.description}</p>
+            <div className="svc-acc__visual">
+              <div className="svc-visual-frame">
+                <ServiceVisual service={service} />
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onLearnMore}
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-mint-600 dark:text-mint-400"
+            >
+              Learn more
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function MobileServices() {
-  const [active, setActive] = useState<Service | null>(null)
+  const [openId, setOpenId] = useState<string | null>(services[0].id)
+  const [sheet, setSheet] = useState<Service | null>(null)
+
+  // pause loops when accordion scrolled away — gate via .in-view on section
+  const sectionRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => el.classList.toggle('in-view', entry.isIntersecting),
+      { threshold: 0.1 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   return (
-    <MSection id="services" labelledBy="m-services-heading" className="bg-white dark:bg-brand-navy-2/40">
+    <MSection
+      id="services"
+      labelledBy="m-services-heading"
+      className="bg-paper"
+    >
       <MHeading
         eyebrow="Services"
         title="End-to-end technology services"
         subtitle="From a single automation workflow to a full enterprise platform. Tap a service to learn more."
       />
-      <div className="mx-auto mt-10 grid max-w-lg grid-cols-2 gap-3">
-        {services.map((s, i) => {
-          const accent = ACCENTS[s.accent]
-          return (
-            <Reveal key={s.id} delay={Math.min(i, 8) * 0.03} className="h-full">
-              <motion.button
-                type="button"
-                onClick={() => setActive(s)}
-                whileTap={{ scale: 0.94 }}
-                whileHover={{ y: -3 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                className="card-surface group relative flex h-full w-full flex-col overflow-hidden p-3 text-left transition-colors duration-300 active:border-mint-500/50"
-                aria-label={`View details for ${s.title}`}
-              >
-                {/* accent glow on press */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-active:opacity-100"
-                  style={{ background: `radial-gradient(120px circle at 0% 0%, ${accent.glow}, transparent 70%)` }}
-                />
-                <span className="relative flex items-center gap-2.5">
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${accent.icon} ring-1 transition-transform duration-300 group-active:scale-110 group-active:-rotate-6`}
-                  >
-                    <s.icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 flex-1 text-[13px] font-semibold leading-tight text-ink dark:text-white">
-                    {s.title}
-                  </span>
-                </span>
-                <span className="relative mt-2 line-clamp-2 block text-[10px] leading-snug text-slate-500 dark:text-slate-400">
-                  {s.description}
-                </span>
-              </motion.button>
-            </Reveal>
-          )
-        })}
+      <div ref={sectionRef} className="svc-cine">
+        <div className="svc-acc mx-auto mt-10 max-w-lg">
+          {services.map((s) => (
+            <ServiceAccordionItem
+              key={s.id}
+              service={s}
+              open={openId === s.id}
+              onToggle={() => setOpenId(openId === s.id ? null : s.id)}
+              onLearnMore={() => setSheet(s)}
+            />
+          ))}
+        </div>
       </div>
 
       <AnimatePresence>
-        {active && <ServiceSheet service={active} onClose={() => setActive(null)} />}
+        {sheet && <ServiceSheet service={sheet} onClose={() => setSheet(null)} />}
       </AnimatePresence>
     </MSection>
   )

@@ -3,7 +3,7 @@ export const company = {
   shortName: 'Softlink',
   tagline: 'Engineering what\u2019s next',
   domain: 'https://www.softlinksolution.org',
-  email: '', // TODO: confirm official email before enabling mailto links
+  email: 'info@softlinksolution.org',
   phone: '+252 63 8002211',
   phoneHref: 'tel:+252638002211',
   whatsapp: 'https://wa.me/252638002211',

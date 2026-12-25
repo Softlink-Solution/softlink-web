@@ -1,107 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, MessageCircle, Sparkles, X } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { ArrowRight, MessageCircle, X } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { company } from '../../config/company'
 import { products, type Product } from '../../config/products'
+import { ProductShot, shotSrc } from '../products/ProductShot'
+import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 
-const MINT = {
-  chip: 'bg-mint-50 text-mint-700 ring-mint-500/20 dark:bg-mint-500/10 dark:text-mint-300',
-  icon: 'from-mint-400/30 to-mint-500/5 text-mint-600 ring-mint-500/25 dark:text-mint-400',
-  text: 'text-mint-600 dark:text-mint-400',
-  glow: 'rgba(32,190,140,0.14)',
-  ring: 'hover:border-mint-500/50',
-}
-
-function ProductCard({
-  product,
-  onOpen,
-  index,
-}: {
-  product: Product
-  onOpen: (p: Product) => void
-  index: number
-}) {
-  const cardRef = useRef<HTMLButtonElement>(null)
-  const glowRef = useRef<HTMLDivElement>(null)
-
-  const onMove = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-    const el = cardRef.current
-    const glow = glowRef.current
-    if (!el || !glow) return
-    const rect = el.getBoundingClientRect()
-    glow.style.background = `radial-gradient(420px circle at ${e.clientX - rect.left}px ${
-      e.clientY - rect.top
-    }px, ${MINT.glow}, transparent 65%)`
-  }, [])
-
-  const onLeave = useCallback(() => {
-    if (glowRef.current) glowRef.current.style.background = 'transparent'
-  }, [])
-
-  return (
-    <Reveal delay={(index % 4) * 0.07} className="h-full">
-      <button
-        ref={cardRef}
-        type="button"
-        onClick={() => onOpen(product)}
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
-        className={`card-surface group relative flex h-full w-full flex-col overflow-hidden p-6 text-left transition-all duration-300 hover:-translate-y-1.5 ${MINT.ring} ${
-          product.featured ? 'glow-border' : ''
-        }`}
-        aria-haspopup="dialog"
-        aria-label={`View details for ${product.name}`}
-      >
-        {/* cursor spotlight */}
-        <div
-          ref={glowRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-        {/* oversized watermark icon */}
-        <product.icon
-          aria-hidden="true"
-          className={`pointer-events-none absolute -bottom-6 -right-6 h-28 w-28 opacity-[0.05] transition-all duration-500 group-hover:opacity-[0.09] group-hover:scale-110 dark:opacity-[0.08] dark:group-hover:opacity-[0.14] ${MINT.text}`}
-        />
-
-        <div className="relative flex items-start justify-between">
-          <div
-            className={`flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-gradient-to-br ${MINT.icon} ring-1 backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6`}
-          >
-            <product.icon className="h-6 w-6" aria-hidden="true" />
-          </div>
-          {product.featured ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-mint-50 px-2.5 py-1 text-xs font-semibold text-mint-700 ring-1 ring-mint-500/20 dark:bg-mint-500/10 dark:text-mint-300">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Featured
-            </span>
-          ) : (
-            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${MINT.chip}`}>
-              {product.category}
-            </span>
-          )}
-        </div>
-
-        <h3 className="relative mt-5 font-display font-semibold text-ink dark:text-white">{product.name}</h3>
-        <p className={`relative mt-1 text-xs font-semibold ${MINT.text}`}>
-          {product.category}
-        </p>
-        <p className="relative mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">
-          {product.tagline}
-        </p>
-        <p className="relative mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          {product.description}
-        </p>
-        <span className={`relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold ${MINT.text}`}>
-          View details
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
-        </span>
-      </button>
-    </Reveal>
-  )
-}
+const EASE = [0.21, 0.47, 0.32, 0.98] as const
 
 function ProductModal({ product, onClose }: { product: Product; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -138,7 +45,6 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
         transition={{ duration: 0.3, ease: 'easeOut' }}
         className="card-surface relative w-full max-w-lg overflow-hidden"
       >
-        {/* accent header band */}
         <div aria-hidden="true" className="h-1.5 w-full bg-gradient-to-r from-mint-400 to-mint-600" />
         <button
           ref={closeRef}
@@ -151,16 +57,14 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
         </button>
         <div className="p-8">
           <div className="flex items-center gap-4">
-            <div
-              className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${MINT.icon} ring-1`}
-            >
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-mint-400/30 to-mint-500/5 text-mint-600 ring-1 ring-mint-500/25 backdrop-blur dark:text-mint-400">
               <product.icon className="h-7 w-7" aria-hidden="true" />
             </div>
             <div>
-              <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${MINT.chip}`}>
+              <span className="inline-block rounded-full bg-mint-50 px-2.5 py-0.5 text-xs font-semibold text-mint-700 ring-1 ring-mint-500/20 dark:bg-mint-500/10 dark:text-mint-300">
                 {product.category}
               </span>
-              <p className={`mt-1 text-xs font-semibold ${MINT.text}`}>
+              <p className="mt-1 text-xs font-semibold text-mint-600 dark:text-mint-400">
                 {product.tagline}
               </p>
             </div>
@@ -192,22 +96,199 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
   )
 }
 
-export function Products() {
-  const [active, setActive] = useState<Product | null>(null)
+/** Browser-framed screenshot with ≤5° pointer tilt + soft green glow. */
+function ProductFrame({ product }: { product: Product }) {
+  const reduced = usePrefersReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [hasMobileShot, setHasMobileShot] = useState(false)
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const srx = useSpring(rx, { stiffness: 180, damping: 22 })
+  const sry = useSpring(ry, { stiffness: 180, damping: 22 })
+  const rotateX = useTransform(srx, (v) => `${v}deg`)
+  const rotateY = useTransform(sry, (v) => `${v}deg`)
+
+  const onMove = useCallback(
+    (e: React.MouseEvent) => {
+      if (reduced) return
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const px = (e.clientX - r.left) / r.width - 0.5
+      const py = (e.clientY - r.top) / r.height - 0.5
+      ry.set(px * 5) // max 5deg
+      rx.set(-py * 5)
+    },
+    [reduced, rx, ry]
+  )
+  const onLeave = useCallback(() => {
+    rx.set(0)
+    ry.set(0)
+  }, [rx, ry])
 
   return (
-    <section id="products" className="section-pad bg-paper dark:bg-brand-navy" aria-labelledby="products-heading">
-      <div className="container-x">
+    <div
+      ref={ref}
+      className="prod-frame-wrap"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      <motion.div
+        className="prod-frame"
+        style={reduced ? undefined : { rotateX, rotateY }}
+      >
+        <div className="prod-frame__bar" aria-hidden="true">
+          <span className="prod-frame__dot" />
+          <span className="prod-frame__dot" />
+          <span className="prod-frame__dot" />
+          <span className="prod-frame__url" />
+        </div>
+        <div className="prod-frame__screen">
+          <ProductShot product={product} />
+        </div>
+      </motion.div>
+
+      {/* optional phone frame — only when a mobile screenshot exists */}
+      {hasMobileShot && (
+        <div className="prod-phone" aria-hidden="true">
+          <div className="prod-phone__screen">
+            <img
+              src={shotSrc(product, 'mobile')}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      )}
+      {/* probe: reveals the phone frame only if the mobile shot loads */}
+      <img
+        src={shotSrc(product, 'mobile')}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="hidden"
+        onLoad={() => setHasMobileShot(true)}
+        onError={() => setHasMobileShot(false)}
+      />
+    </div>
+  )
+}
+
+function Showcase({ product, onViewDetails }: { product: Product; onViewDetails: () => void }) {
+  return (
+    <div className="prod-showcase">
+      <div>
+        <span className="eyebrow">{product.category}</span>
+        <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink dark:text-white sm:text-4xl">
+          {product.name}
+        </h3>
+        <p className="mt-2 text-sm font-semibold text-mint-600 dark:text-mint-400">{product.tagline}</p>
+        <p className="mt-4 max-w-md leading-relaxed text-slate-600 dark:text-slate-400">
+          {product.description}
+        </p>
+        <button type="button" onClick={onViewDetails} className="btn-primary mt-7">
+          View details
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+      <ProductFrame product={product} />
+    </div>
+  )
+}
+
+export function Products() {
+  const [active, setActive] = useState<Product | null>(null)
+  const [selectedId, setSelectedId] = useState(products[0].id)
+  const [category, setCategory] = useState<string>('All')
+  const reduced = usePrefersReducedMotion()
+
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(products.map((p) => p.category)))],
+    []
+  )
+  const visible = useMemo(
+    () => (category === 'All' ? products : products.filter((p) => p.category === category)),
+    [category]
+  )
+  const selected = visible.find((p) => p.id === selectedId) ?? visible[0]
+
+  // keep selection valid when filters change
+  useEffect(() => {
+    if (visible.length && !visible.some((p) => p.id === selectedId)) {
+      setSelectedId(visible[0].id)
+    }
+  }, [visible, selectedId])
+
+  const openDetails = useCallback((p: Product) => setActive(p), [])
+
+  return (
+    <section id="products" className="prod-cine section-pad" aria-labelledby="products-heading">
+      {/* themed background layer — slides with content, keeps rounded top corners */}
+      <div className="prod-bg bg-white" aria-hidden="true" />
+      <div className="container-x relative">
         <SectionHeading
           eyebrow="Products"
           title="Our product ecosystem"
           subtitle="Software we design, build and operate ourselves — proof of the engineering we bring to every engagement."
         />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((p, i) => (
-            <ProductCard key={p.id} product={p} onOpen={setActive} index={i} />
-          ))}
-        </div>
+
+        <Reveal className="mt-14">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selected.id}
+              initial={reduced ? false : { opacity: 0, x: 48, rotateY: -8, transformPerspective: 1200 }}
+              animate={{ opacity: 1, x: 0, rotateY: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, x: -48, rotateY: 8, transition: { duration: 0.25 } }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              <Showcase product={selected} onViewDetails={() => openDetails(selected)} />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* category filters */}
+          <div className="prod-filters" role="group" aria-label="Filter products by category">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={category === c}
+                onClick={() => setCategory(c)}
+                className={`prod-filter${category === c ? ' is-active' : ''}`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+
+          {/* product selector — accessible tabs */}
+          <div className="prod-selector" role="tablist" aria-label="Select a product">
+            {visible.map((p) => {
+              const isActive = p.id === selected.id
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedId(p.id)}
+                  className={`prod-chip${isActive ? ' is-active' : ''}`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="prod-chip-glow"
+                      className="prod-chip__glow"
+                      transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {p.name}
+                </button>
+              )
+            })}
+          </div>
+        </Reveal>
       </div>
 
       <AnimatePresence>
@@ -216,3 +297,4 @@ export function Products() {
     </section>
   )
 }
+

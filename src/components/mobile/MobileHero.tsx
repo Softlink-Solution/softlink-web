@@ -15,7 +15,7 @@ export function MobileHero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[92svh] items-center overflow-hidden bg-paper dark:bg-brand-navy"
+      className="relative flex min-h-[92svh] items-center overflow-hidden bg-paper"
       aria-label="Introduction"
     >
       {/* background */}
@@ -37,21 +37,11 @@ export function MobileHero() {
       <ParticleNetwork className="absolute inset-0 h-full w-full opacity-40 dark:opacity-70" />
 
       <div className="container-x relative z-10 pb-16 pt-32 text-center">
-        <motion.img
-          src="/logo-light.png"
-          alt={company.name}
-          width={2013}
-          height={428}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease }}
-          className="mx-auto h-9 w-auto"
-        />
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease }}
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-mint-500/30 bg-mint-50 px-4 py-1.5 text-xs font-semibold text-mint-700 dark:border-mint-400/30 dark:bg-mint-500/10 dark:text-mint-300"
+          className="inline-flex items-center gap-2 rounded-full border border-mint-500/30 bg-mint-50 px-4 py-1.5 text-xs font-semibold text-mint-700"
         >
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           Engineering what&rsquo;s next
@@ -61,7 +51,7 @@ export function MobileHero() {
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease }}
-          className="mx-auto mt-6 max-w-xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink dark:text-white"
+          className="mx-auto mt-6 max-w-xl font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink"
         >
           Technology That{' '}
           <span className="text-gradient">Moves Your Business Forward.</span>
@@ -71,7 +61,7 @@ export function MobileHero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
-          className="mx-auto mt-5 max-w-md text-base leading-relaxed text-slate-600 dark:text-slate-400"
+          className="mx-auto mt-5 max-w-md text-base leading-relaxed text-slate-600"
         >
           Intelligent software, scalable platforms and technology solutions that
           help organizations simplify operations and accelerate growth.
@@ -86,7 +76,7 @@ export function MobileHero() {
         >
           <a
             href="#products"
-            className="btn-primary group relative !overflow-hidden !rounded-full !px-7 !py-4 text-base"
+            className="btn-primary group relative !overflow-hidden !px-5 !py-4 text-base"
           >
             <span
               aria-hidden="true"
@@ -99,7 +89,7 @@ export function MobileHero() {
             href={company.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-ghost group !px-7 !py-4 !text-base"
+            className="btn-ghost group !px-5 !py-4 !text-base"
           >
             <motion.span
               animate={{ rotate: [0, -8, 8, 0] }}
@@ -124,10 +114,10 @@ export function MobileHero() {
           {stats.map(([k, v]) => (
             <div
               key={k}
-              className="rounded-2xl border border-ink/10 bg-white px-3 py-4 dark:border-white/10 dark:bg-white/[0.04]"
+              className="rounded-2xl border border-ink/10 bg-white px-3 py-4"
             >
-              <dt className="text-[10px] font-medium text-slate-500 dark:text-slate-400">{k}</dt>
-              <dd className="mt-1 text-xs font-semibold leading-snug text-ink dark:text-slate-200">{v}</dd>
+              <dt className="text-[10px] font-medium text-slate-500">{k}</dt>
+              <dd className="mt-1 text-xs font-semibold leading-snug text-ink">{v}</dd>
             </div>
           ))}
         </motion.dl>
@@ -141,7 +131,7 @@ export function MobileHero() {
           <a
             href="#about"
             aria-label="Scroll to about section"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink/50 transition-colors hover:border-mint-500 hover:text-mint-600 dark:border-white/15 dark:text-slate-400 dark:hover:border-mint-400 dark:hover:text-mint-400"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink/50 transition-colors hover:border-mint-500 hover:text-mint-600"
           >
             <ChevronDown className="h-5 w-5 animate-bounce" aria-hidden="true" />
           </a>
@@ -151,7 +141,7 @@ export function MobileHero() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent dark:from-brand-navy"
+        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent"
       />
     </section>
   )

@@ -1,32 +1,69 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { AnimatePresence, motion } from 'framer-motion'
-import { MessageCircle, Phone, Plus, Search, SearchX } from 'lucide-react'
+import { MessageCircle, Minus, Phone, Plus, Search, SearchX } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { MSection, MHeading } from './bits'
 import { company } from '../../config/company'
 import { faqs } from '../../config/faqs'
+import { highlightMatch } from '../../lib/highlight'
+import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
+
+function FaqIcon({ open }: { open: boolean }) {
+  const reduce = usePrefersReducedMotion()
+  return (
+    <span
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
+        open
+          ? 'bg-mint-500 text-[#00102A]'
+          : 'bg-ink/5 text-ink/50 dark:bg-white/10 dark:text-slate-400'
+      }`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={open ? 'minus' : 'plus'}
+          initial={reduce ? false : { rotate: -90, opacity: 0, scale: 0.6 }}
+          animate={{ rotate: 0, opacity: 1, scale: 1 }}
+          exit={reduce ? { opacity: 0 } : { rotate: 90, opacity: 0, scale: 0.6 }}
+          transition={{ duration: reduce ? 0 : 0.2, ease: 'easeOut' }}
+          className="flex"
+        >
+          {open ? (
+            <Minus className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Plus className="h-4 w-4" aria-hidden="true" />
+          )}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  )
+}
 
 function FaqItem({
   faq,
   index,
   open,
+  query,
   onToggle,
 }: {
   faq: (typeof faqs)[number]
   index: number
   open: boolean
+  query: string
   onToggle: () => void
 }) {
   const panelId = `m-faq-panel-${index}`
   const buttonId = `m-faq-button-${index}`
+  const reduce = usePrefersReducedMotion()
   return (
     <div
-      className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
+      className={`faq-item group relative overflow-hidden rounded-2xl border transition-colors duration-300 ${
         open
-          ? 'border-mint-500/40 bg-mint-50 dark:bg-mint-500/[0.06]'
-          : 'border-ink/10 bg-white dark:border-white/10 dark:bg-white/[0.02]'
+          ? 'border-mint-500/40 bg-mint-50 dark:border-mint-400/40 dark:bg-mint-500/10'
+          : 'border-ink/10 bg-white dark:border-white/10 dark:bg-white/[0.03]'
       }`}
     >
+      <span aria-hidden="true" className={`faq-accent ${open ? 'opacity-100' : 'opacity-0'}`} />
       <h3>
         <button
           type="button"
@@ -34,22 +71,12 @@ function FaqItem({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+          className="flex min-h-[3.5rem] w-full items-center justify-between gap-4 px-5 py-4 text-left"
         >
-          <span className="text-sm font-semibold leading-snug text-slate-900 dark:text-white">
-            {faq.question}
+          <span className="text-[15px] font-semibold leading-snug text-slate-900 dark:text-white">
+            {highlightMatch(faq.question, query)}
           </span>
-          <motion.span
-            animate={{ rotate: open ? 45 : 0 }}
-            transition={{ duration: 0.25 }}
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
-              open
-                ? 'bg-mint-500 text-ink'
-                : 'bg-ink/5 text-ink/50 dark:bg-white/5 dark:text-slate-400'
-            }`}
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-          </motion.span>
+          <FaqIcon open={open} />
         </button>
       </h3>
       <AnimatePresence initial={false}>
@@ -58,14 +85,14 @@ function FaqItem({
             id={panelId}
             role="region"
             aria-labelledby={buttonId}
-            initial={{ height: 0, opacity: 0 }}
+            initial={reduce ? false : { height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.3, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
             <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {faq.answer}
+              {highlightMatch(faq.answer, query)}
             </p>
           </motion.div>
         )}
@@ -78,6 +105,12 @@ export function MobileFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
   const [query, setQuery] = useState('')
 
+  // accordion height + filtering change page height — re-measure scroll triggers
+  useEffect(() => {
+    const t = setTimeout(() => ScrollTrigger.refresh(), 420)
+    return () => clearTimeout(t)
+  }, [openIndex, query])
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return faqs
@@ -87,7 +120,7 @@ export function MobileFaq() {
   }, [query])
 
   return (
-    <MSection labelledBy="m-faq-heading" className="bg-paper dark:bg-brand-navy">
+    <MSection id="faq" labelledBy="m-faq-heading" className="bg-paper">
       <MHeading
         eyebrow="FAQ"
         title="Questions, answered"
@@ -106,7 +139,7 @@ export function MobileFaq() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search questions…"
             aria-label="Search FAQ questions"
-            className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-mint-500 focus:outline-none focus:ring-2 focus:ring-mint-500/30 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500"
+            className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-4 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-mint-500 focus:outline-none focus:ring-2 focus:ring-mint-500/30 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
           />
         </div>
       </Reveal>
@@ -119,17 +152,30 @@ export function MobileFaq() {
             className="card-surface flex flex-col items-center px-6 py-12 text-center"
           >
             <SearchX className="h-10 w-10 text-slate-300 dark:text-slate-600" aria-hidden="true" />
-            <p className="mt-4 font-semibold text-slate-900 dark:text-white">No matching questions</p>
+            <p className="mt-4 font-semibold text-slate-900 dark:text-white">
+              No results for &ldquo;{query.trim()}&rdquo;
+            </p>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Try a different search — or reach out and we&rsquo;ll answer directly.
             </p>
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              className="mt-5 text-sm font-semibold text-mint-600 hover:text-mint-500 dark:text-mint-400"
-            >
-              Clear search
-            </button>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="text-sm font-semibold text-mint-600 hover:text-mint-500 dark:text-mint-400"
+              >
+                Clear search
+              </button>
+              <a
+                href={company.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-mint-500 px-4 py-2.5 text-sm font-semibold text-[#00102A]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Ask on WhatsApp
+              </a>
+            </div>
           </motion.div>
         ) : (
           filtered.map((faq) => {
@@ -140,6 +186,7 @@ export function MobileFaq() {
                 faq={faq}
                 index={originalIndex}
                 open={openIndex === originalIndex}
+                query={query}
                 onToggle={() => setOpenIndex(openIndex === originalIndex ? null : originalIndex)}
               />
             )
@@ -156,7 +203,7 @@ export function MobileFaq() {
           <div className="mt-4 grid grid-cols-2 gap-3">
             <a
               href={company.phoneHref}
-              className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition-colors active:border-mint-500/50 active:text-mint-600 dark:border-white/10 dark:text-slate-200"
+              className="flex min-h-[3rem] items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition-colors active:border-mint-500/50 active:text-mint-600 dark:border-white/10 dark:text-slate-200"
             >
               <Phone className="h-4 w-4 text-mint-500" aria-hidden="true" />
               Call
@@ -165,7 +212,7 @@ export function MobileFaq() {
               href={company.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition-colors active:border-mint-500/50 active:text-mint-600 dark:border-white/10 dark:text-slate-200"
+              className="flex min-h-[3rem] items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition-colors active:border-mint-500/50 active:text-mint-600 dark:border-white/10 dark:text-slate-200"
             >
               <MessageCircle className="h-4 w-4 text-mint-500" aria-hidden="true" />
               WhatsApp

@@ -8,14 +8,14 @@
     scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-paper text-ink dark:bg-brand-navy dark:text-slate-200 antialiased;
+    @apply bg-paper text-ink antialiased;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
   ::selection {
     @apply bg-mint-300/40;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-mint-500 ring-offset-2 ring-offset-paper dark:ring-offset-brand-navy;
+    @apply outline-none ring-2 ring-mint-500 ring-offset-2 ring-offset-paper;
   }
 }
 
@@ -27,22 +27,22 @@
     @apply py-20 sm:py-24 lg:py-28;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-mint-600 dark:text-mint-400;
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-mint-600;
   }
   .section-title {
-    @apply font-display text-3xl font-bold tracking-tight text-ink dark:text-white sm:text-4xl lg:text-5xl;
+    @apply font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl;
   }
   .section-subtitle {
-    @apply mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg;
+    @apply mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg;
   }
   .card-surface {
     @apply rounded-2xl border border-ink/10 bg-white shadow-card dark:border-white/10 dark:bg-brand-navy-2 dark:shadow-card-dark;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-mint-500 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:bg-mint-400 hover:shadow-glow active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-mint-500 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:bg-mint-400 hover:shadow-glow active:scale-[0.98];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:border-mint-500 hover:text-mint-600 dark:border-white/20 dark:text-slate-200 dark:hover:border-mint-400 dark:hover:text-mint-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:border-mint-500 hover:text-mint-600;
   }
 }
 
@@ -62,6 +62,35 @@
       linear-gradient(to bottom, rgba(10, 27, 51, 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
   }
+}
+
+/* Fintech-style slim scrollbar for scrollable dropdowns */
+.scrollbar-fintech {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(32, 190, 140, 0.35) transparent;
+  scroll-behavior: smooth;
+}
+.scrollbar-fintech::-webkit-scrollbar {
+  width: 5px;
+}
+.scrollbar-fintech::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-fintech::-webkit-scrollbar-thumb {
+  background: rgba(32, 190, 140, 0.35);
+  border-radius: 999px;
+}
+.scrollbar-fintech::-webkit-scrollbar-thumb:hover {
+  background: rgba(32, 190, 140, 0.6);
+}
+.dark .scrollbar-fintech {
+  scrollbar-color: rgba(32, 190, 140, 0.45) transparent;
+}
+.dark .scrollbar-fintech::-webkit-scrollbar-thumb {
+  background: rgba(32, 190, 140, 0.45);
+}
+.dark .scrollbar-fintech::-webkit-scrollbar-thumb:hover {
+  background: rgba(32, 190, 140, 0.7);
 }
 
 /* Marquee */
@@ -86,6 +115,21 @@
 /* Animated border glow */
 @keyframes border-rotate {
   to { --angle: 360deg; }
+}
+
+/* Success checkmark draw (SVG pathLength normalized to 1) */
+@keyframes draw-stroke {
+  to { stroke-dashoffset: 0; }
+}
+.animate-draw-circle,
+.animate-draw-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-stroke 0.6s ease-out forwards;
+}
+.animate-draw-check {
+  animation-delay: 0.45s;
+  animation-duration: 0.4s;
 }
 @property --angle {
   syntax: '<angle>';
@@ -115,5 +159,113 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* About ribbon wipe — position/gradient only; motion driven by GSAP ScrollTrigger */
+.about-wipe {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0; /* hidden unless GSAP scroll transition drives it */
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgb(32 190 140 / .28) 35%,
+    rgb(32 190 140 / .5) 50%,
+    rgb(32 190 140 / .28) 65%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  transform: translateX(-130%);
+}
+
+/* FAQ — match highlight + open-item accent line (theme-token colors) */
+.faq-mark {
+  background: rgb(32 190 140 / .28);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+:root[data-theme='dark'] .faq-mark {
+  background: rgb(32 190 140 / .35);
+}
+.faq-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--cine-mint, #20be8c), var(--cine-blue, #1b4270));
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+
+/* ---- section transitions 4-9 ---- */
+
+/* T5: Why Softlink slides up over Industries (rounded top, themed bg) */
+#why {
+  position: relative;
+  z-index: 5;
+  margin-top: -3.5rem;
+  border-radius: 2rem 2rem 0 0;
+}
+@media (max-width: 1023px) {
+  #why { margin-top: -2rem; border-radius: 1.5rem 1.5rem 0 0; }
+}
+
+/* T4: curved wipe across Industries — hidden unless GSAP drives it */
+.ind-wipe {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 45%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.ind-wipe path { vector-effect: non-scaling-stroke; }
+
+/* T6: join ribbon at the top of the pinned methodology viewport */
+.mc-join {
+  position: absolute;
+  top: -7rem;
+  left: 0;
+  width: 100%;
+  height: 15rem;
+  z-index: 30;
+  pointer-events: none;
+  overflow: visible;
+}
+.mc-join path { vector-effect: non-scaling-stroke; }
+.mc-join__soft, .mc-join__line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* T9: ribbon curves inside the Contact left column (navy section, themed stops) */
+.contact-ribbon-wrap {
+  pointer-events: none;
+}
+.contact-ribbon {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* Mobile footer ribbon — draws once when scrolled into view */
+.mfoot-ribbon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s;
+}
+.mfoot-ribbon.is-drawn path {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mfoot-ribbon path {
+    transition: none;
+    stroke-dashoffset: 0;
   }
 }

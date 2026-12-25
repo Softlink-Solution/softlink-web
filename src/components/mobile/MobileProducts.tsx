@@ -1,12 +1,13 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react'
-import { Reveal } from '../ui/Reveal'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
 import { MSection, MHeading } from './bits'
 import { MobileSheet } from './Sheet'
 import { ACCENTS } from './accents'
 import { company } from '../../config/company'
 import { products, type Product } from '../../config/products'
+import { ProductShot } from '../products/ProductShot'
+import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 
 function ProductSheet({ product, onClose }: { product: Product; onClose: () => void }) {
   const accent = ACCENTS[product.accent]
@@ -48,64 +49,126 @@ function ProductSheet({ product, onClose }: { product: Product; onClose: () => v
 }
 
 export function MobileProducts() {
-  const [active, setActive] = useState<Product | null>(null)
-  const featured = products.filter((p) => p.featured)
-  const rest = products.filter((p) => !p.featured)
+  const [sheet, setSheet] = useState<Product | null>(null)
+  const [index, setIndex] = useState(0)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const reduced = usePrefersReducedMotion()
 
-  const row = (p: Product, i: number) => {
-    const accent = ACCENTS[p.accent]
-    return (
-      <Reveal key={p.id} delay={Math.min(i, 8) * 0.03} className="h-full">
-        <motion.button
-          type="button"
-          onClick={() => setActive(p)}
-          whileTap={{ scale: 0.94 }}
-          whileHover={{ y: -3 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-          className="card-surface group relative flex h-full w-full flex-col overflow-hidden p-3 text-left transition-colors duration-300 active:border-mint-500/50"
-          aria-label={`View details for ${p.name}`}
-        >
-          {/* accent glow on press */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-active:opacity-100"
-            style={{ background: `radial-gradient(120px circle at 0% 0%, ${accent.glow}, transparent 70%)` }}
-          />
-          <span className="relative flex items-center gap-2.5">
-            <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${accent.icon} ring-1 transition-transform duration-300 group-active:scale-110 group-active:-rotate-6`}
-            >
-              <p.icon className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span className="flex min-w-0 flex-1 items-center gap-1 text-[13px] font-semibold leading-tight text-ink dark:text-white">
-              <span className="truncate">{p.name}</span>
-              {p.featured && (
-                <Sparkles className="h-3 w-3 shrink-0 text-mint-500" aria-hidden="true" />
-              )}
-            </span>
-          </span>
-          <span className={`relative mt-2 block text-[10px] font-medium leading-snug ${accent.text}`}>
-            {p.tagline}
-          </span>
-        </motion.button>
-      </Reveal>
-    )
-  }
+  const goTo = useCallback(
+    (i: number) => {
+      const track = trackRef.current
+      if (!track) return
+      const clamped = Math.max(0, Math.min(products.length - 1, i))
+      const slide = track.children[clamped] as HTMLElement | undefined
+      slide?.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      })
+    },
+    [reduced]
+  )
+
+  // keep dot index in sync with scroll position
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const slides = Array.from(track.children) as HTMLElement[]
+        const center = track.scrollLeft + track.clientWidth / 2
+        let best = 0
+        let bestDist = Infinity
+        slides.forEach((el, i) => {
+          const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - center)
+          if (d < bestDist) {
+            bestDist = d
+            best = i
+          }
+        })
+        setIndex(best)
+      })
+    }
+    track.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      track.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
 
   return (
-    <MSection id="products" labelledBy="m-products-heading" className="bg-paper dark:bg-brand-navy">
+    <MSection
+      id="products"
+      labelledBy="m-products-heading"
+      backdrop={<div className="prod-bg bg-white" aria-hidden="true" />}
+    >
       <MHeading
         eyebrow="Products"
         title="Our product ecosystem"
         subtitle="Software we design, build and operate ourselves — proof of the engineering we bring to every engagement."
       />
-      <div className="mx-auto mt-10 grid max-w-lg grid-cols-2 gap-3">
-        {featured.map((p, i) => row(p, i))}
-        {rest.map((p, i) => row(p, i + featured.length))}
+
+      <div className="prod-carousel prod-cine mx-auto mt-10 max-w-lg">
+        <div
+          ref={trackRef}
+          className="prod-track"
+          role="list"
+          aria-label="Product showcase"
+        >
+          {products.map((p) => (
+            <article key={p.id} className="prod-slide" role="listitem">
+              <div className="prod-slide__screen">
+                <ProductShot product={p} variant="mobile" />
+              </div>
+              <div className="prod-slide__body">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-mint-600 dark:text-mint-400">
+                  {p.category}
+                </span>
+                <h3 className="mt-1 font-display text-base font-bold text-ink dark:text-white">{p.name}</h3>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{p.tagline}</p>
+                <button
+                  type="button"
+                  onClick={() => setSheet(p)}
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-mint-600 dark:text-mint-400"
+                >
+                  View details
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="prod-dots" aria-hidden="true">
+          {products.map((p, i) => (
+            <span key={p.id} className={`prod-dot${i === index ? ' is-active' : ''}`} />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="prod-nav prod-nav--prev"
+          aria-label="Previous product"
+          onClick={() => goTo(index - 1)}
+          disabled={index === 0}
+        >
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="prod-nav prod-nav--next"
+          aria-label="Next product"
+          onClick={() => goTo(index + 1)}
+          disabled={index === products.length - 1}
+        >
+          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
 
       <AnimatePresence>
-        {active && <ProductSheet product={active} onClose={() => setActive(null)} />}
+        {sheet && <ProductSheet product={sheet} onClose={() => setSheet(null)} />}
       </AnimatePresence>
     </MSection>
   )

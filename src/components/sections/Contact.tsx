@@ -2,10 +2,11 @@ import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ContactForm } from './ContactForm'
+import { ContactMap } from './ContactMap'
 import { company } from '../../config/company'
 
 const chip =
-  'flex h-11 w-11 items-center justify-center rounded-xl bg-mint-500/10 text-mint-400 ring-1 ring-mint-500/20'
+  'flex h-11 w-11 items-center justify-center rounded-xl bg-mint-500/10 text-mint-400 ring-1 ring-mint-500/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-mint-500/20 group-hover:ring-mint-500/40'
 
 export function Contact() {
   return (
@@ -18,6 +19,19 @@ export function Contact() {
       <div className="container-x relative">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
+            {/* ribbon curve above the Contact label — desktop only, drawn on scroll by section-transitions.ts */}
+            <svg className="contact-ribbon-wrap mb-6 hidden h-11 w-full lg:block" viewBox="0 0 400 44" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="contact-ribbon-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" style={{ stopColor: 'var(--cine-mint)' }} stopOpacity="0" />
+                  <stop offset="18%" style={{ stopColor: 'var(--cine-mint)' }} />
+                  {/* light blue — Contact is always navy, so the dark-theme blue value is used in both themes */}
+                  <stop offset="82%" stopColor="#7FB2E8" />
+                  <stop offset="100%" stopColor="#7FB2E8" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path className="contact-ribbon" d="M0 34 C 110 8, 290 8, 400 34" stroke="url(#contact-ribbon-grad)" strokeWidth="2.5" strokeLinecap="round" pathLength={1} />
+            </svg>
             <SectionHeading
               align="left"
               dark
@@ -27,7 +41,7 @@ export function Contact() {
             />
             <Reveal delay={0.15}>
               <ul className="mt-8 space-y-4">
-                <li className="flex items-center gap-4">
+                <li className="group flex items-center gap-4 transition-transform duration-300 hover:-translate-y-0.5">
                   <span className={chip}>
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -38,7 +52,7 @@ export function Contact() {
                     </a>
                   </div>
                 </li>
-                <li className="flex items-center gap-4">
+                <li className="group flex items-center gap-4 transition-transform duration-300 hover:-translate-y-0.5">
                   <span className={chip}>
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -54,7 +68,7 @@ export function Contact() {
                     </a>
                   </div>
                 </li>
-                <li className="flex items-center gap-4">
+                <li className="group flex items-center gap-4 transition-transform duration-300 hover:-translate-y-0.5">
                   <span className={chip}>
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -65,7 +79,7 @@ export function Contact() {
                     </a>
                   </div>
                 </li>
-                <li className="flex items-center gap-4">
+                <li className="group flex items-center gap-4 transition-transform duration-300 hover:-translate-y-0.5">
                   <span className={chip}>
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -76,19 +90,20 @@ export function Contact() {
                 </li>
               </ul>
             </Reveal>
+            <ContactMap />
           </div>
 
           <Reveal delay={0.2}>
-            <div className="glow-border relative rounded-3xl bg-white p-6 shadow-card sm:p-8">
-              <h3 className="font-display text-xl font-bold text-ink">Start a conversation</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <div className="glow-border relative rounded-3xl border border-ink/15 bg-white p-6 shadow-card dark:border-mint-500/25 dark:bg-white/[0.03] dark:shadow-none dark:bg-gradient-to-br dark:from-mint-500/15 dark:via-transparent dark:to-transparent sm:p-8">
+              <h3 className="font-display text-xl font-bold text-ink dark:text-white">Start a conversation</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Tell us about your project or challenge and we'll get back to you.
               </p>
               <div className="mt-6">
                 <ContactForm />
               </div>
-              <div className="mt-6 flex flex-col gap-3 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-slate-500 dark:text-slate-500">Prefer to talk first?</p>
+              <div className="mt-6 flex flex-col gap-3 border-t border-ink/10 pt-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Prefer to talk first?</p>
                 <div className="flex gap-3">
                   <a href={company.phoneHref} className="btn-ghost !px-4 !py-2 !text-xs">
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />

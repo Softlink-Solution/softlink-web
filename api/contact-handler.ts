@@ -63,7 +63,7 @@ function adminEmailHtml(fields: Record<string, string>): string {
     .join('')
   return `<!doctype html><html><body style="margin:0;padding:24px;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;">
   <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-    <div style="background:#071322;padding:20px 24px;"><span style="color:#10b981;font-weight:bold;font-size:16px;">Softlink Solutions</span> <span style="color:#94a3b8;font-size:13px;">— new website inquiry</span></div>
+    <div style="background:#002858;padding:20px 24px;"><span style="color:#0ec276;font-weight:bold;font-size:16px;">Softlink Solutions</span> <span style="color:#94a3b8;font-size:13px;">— new website inquiry</span></div>
     <table style="width:100%;border-collapse:collapse;">${rows}</table>
   </div>
 </body></html>`
@@ -72,11 +72,11 @@ function adminEmailHtml(fields: Record<string, string>): string {
 function visitorEmailHtml(name: string): string {
   return `<!doctype html><html><body style="margin:0;padding:24px;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;">
   <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-    <div style="background:#071322;padding:20px 24px;"><span style="color:#10b981;font-weight:bold;font-size:16px;">Softlink Solutions</span></div>
+    <div style="background:#002858;padding:20px 24px;"><span style="color:#0ec276;font-weight:bold;font-size:16px;">Softlink Solutions</span></div>
     <div style="padding:24px;color:#0f172a;font-size:15px;line-height:1.6;">
       <p>Hi ${escapeHtml(name)},</p>
       <p>Thanks for reaching out — we've received your message and a member of our team will get back to you shortly.</p>
-      <p style="color:#64748b;font-size:13px;">Softlink Solutions · Hargeisa, Somaliland · <a href="https://www.softlinksolution.org" style="color:#10b981;">softlinksolution.org</a></p>
+      <p style="color:#64748b;font-size:13px;">Softlink Solutions · Hargeisa, Somaliland · <a href="https://www.softlinksolution.org" style="color:#0ec276;">softlinksolution.org</a></p>
     </div>
   </div>
 </body></html>`

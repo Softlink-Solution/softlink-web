@@ -62,7 +62,8 @@ Do not substitute skills without user approval.
 
 - Theme: `dark` class on `<html>`; default dark; persisted in
   `localStorage['softlink-theme']`; inline script in `index.html` prevents flash.
-- Colors: brand emerald `#10B981`, navy `#071322`, navy-2 `#0F172A`.
+- Colors: brand emerald `#0EC276`, navy `#002858`, navy-2 `#0A3D74`
+  (extracted from `public/logo-light.png`).
 - Do NOT fabricate: company stats, testimonials, customers, certifications,
   founding dates, emails, social links, or product URLs.
 - Contact CTAs: `tel:+252638002211` and `https://wa.me/252638002211` only.

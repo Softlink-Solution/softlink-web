@@ -59,6 +59,6 @@ export const values: Value[] = [
 export const aboutFacts = [
   { value: '10', label: 'Engineering services', icon: Layers },
   { value: '8', label: 'Products in our ecosystem', icon: Package },
-  { value: '8', label: 'Industries served', icon: Building2 },
+  { value: '65', suffix: '+', label: 'Industries served', icon: Building2 },
   { value: '5', label: 'Stages in our process', icon: ListOrdered },
-]
+] as const

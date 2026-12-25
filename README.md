@@ -1,5 +1,9 @@
 # Softlink Solutions — Corporate Website
 
+<div align="center">
+  <img src="public/favicon.svg" alt="Softlink Solutions Logo" width="120" height="120">
+</div>
+
 Premium single-page corporate website for **Softlink Solutions**, a software
 technology company based in Hargeisa, Somaliland.
 
@@ -58,8 +62,8 @@ Articles and projects use CSS-generated covers — drop real images into
 
 ## Brand colors
 
-Edit `tailwind.config.js` → `theme.extend.colors.brand` (emerald `#10B981`,
-navy `#071322`). Fonts in `index.html` (Inter).
+Edit `tailwind.config.js` → `theme.extend.colors.brand` (emerald `#0EC276`,
+navy `#002858` — extracted from `public/logo-light.png`). Fonts in `index.html` (Inter).
 
 ## Contact links
 
@@ -93,3 +97,7 @@ domain settings and your registrar.
 This project uses four agent skills installed under `.agents/skills/` —
 see `AGENTS.md` for the required workflow and skill precedence.
 A verification report is in `SKILL_VERIFICATION.md`; QA results in `QA_REPORT.md`.
+
+---
+
+© 2025 Softlink Solutions. All rights reserved.

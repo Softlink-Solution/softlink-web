@@ -5,6 +5,8 @@ import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { company } from '../../config/company'
 import { services, type Service } from '../../config/services'
+import { ServiceVisual } from '../services/ServiceVisual'
+import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 
 const MINT = {
   chip: 'bg-mint-50 text-mint-700 ring-mint-500/20 dark:bg-mint-500/10 dark:text-mint-300',
@@ -13,79 +15,6 @@ const MINT = {
   glow: 'rgba(32,190,140,0.12)',
   ring: 'hover:border-mint-500/50',
   bar: 'from-mint-400 to-mint-600',
-}
-
-function ServiceCard({
-  service,
-  onOpen,
-  index,
-}: {
-  service: Service
-  onOpen: (s: Service) => void
-  index: number
-}) {
-  const cardRef = useRef<HTMLButtonElement>(null)
-  const glowRef = useRef<HTMLDivElement>(null)
-  const large = index < 2
-
-  const onMove = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-    const el = cardRef.current
-    const glow = glowRef.current
-    if (!el || !glow) return
-    const rect = el.getBoundingClientRect()
-    glow.style.background = `radial-gradient(420px circle at ${e.clientX - rect.left}px ${
-      e.clientY - rect.top
-    }px, ${MINT.glow}, transparent 65%)`
-  }, [])
-
-  const onLeave = useCallback(() => {
-    if (glowRef.current) glowRef.current.style.background = 'transparent'
-  }, [])
-
-  return (
-    <Reveal delay={(index % 4) * 0.06} className={large ? 'sm:col-span-2 lg:col-span-2' : ''}>
-      <button
-        ref={cardRef}
-        type="button"
-        onClick={() => onOpen(service)}
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
-        className={`card-surface group relative flex h-full w-full flex-col overflow-hidden p-6 text-left transition-all duration-300 hover:-translate-y-1.5 ${MINT.ring}`}
-        aria-haspopup="dialog"
-        aria-label={`View details for ${service.title}`}
-      >
-        <div
-          ref={glowRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-        {/* ghost icon watermark */}
-        <service.icon
-          aria-hidden="true"
-          className={`pointer-events-none absolute -bottom-6 -right-6 opacity-[0.05] transition-all duration-500 group-hover:scale-110 group-hover:opacity-[0.1] dark:opacity-[0.08] dark:group-hover:opacity-[0.14] ${MINT.text} ${large ? 'h-36 w-36' : 'h-24 w-24'}`}
-        />
-        <div className="relative">
-          <div
-            className={`flex items-center justify-center rounded-2xl bg-gradient-to-br ${MINT.icon} ring-1 backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 ${
-              large ? 'h-14 w-14' : 'h-11 w-11'
-            }`}
-          >
-            <service.icon className={large ? 'h-7 w-7' : 'h-5 w-5'} aria-hidden="true" />
-          </div>
-        </div>
-        <h3 className={`relative font-display font-semibold text-ink dark:text-white ${large ? 'mt-6 text-xl' : 'mt-4'}`}>
-          {service.title}
-        </h3>
-        <p className="relative mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          {service.description}
-        </p>
-        <span className={`relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold ${MINT.text}`}>
-          Learn more
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
-        </span>
-      </button>
-    </Reveal>
-  )
 }
 
 function ServiceModal({ service, onClose }: { service: Service; onClose: () => void }) {
@@ -135,7 +64,7 @@ function ServiceModal({ service, onClose }: { service: Service; onClose: () => v
         </button>
         <div className="p-8">
           <div className="flex items-center gap-4">
-            <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${MINT.icon} ring-1`}>
+            <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${MINT.icon} ring-1 backdrop-blur`}>
               <service.icon className="h-7 w-7" aria-hidden="true" />
             </div>
             <span className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${MINT.chip}`}>
@@ -172,26 +101,164 @@ function ServiceModal({ service, onClose }: { service: Service; onClose: () => v
   )
 }
 
-export function Services() {
-  const [active, setActive] = useState<Service | null>(null)
+function ServiceTabs({
+  selected,
+  onSelect,
+}: {
+  selected: Service
+  onSelect: (s: Service) => void
+}) {
+  const listRef = useRef<HTMLDivElement>(null)
+  const reduced = usePrefersReducedMotion()
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const idx = services.findIndex((s) => s.id === selected.id)
+    let next = -1
+    if (e.key === 'ArrowDown') next = (idx + 1) % services.length
+    else if (e.key === 'ArrowUp') next = (idx - 1 + services.length) % services.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = services.length - 1
+    if (next >= 0) {
+      e.preventDefault()
+      const svc = services[next]
+      onSelect(svc)
+      requestAnimationFrame(() => {
+        listRef.current
+          ?.querySelector<HTMLButtonElement>(`[data-svc="${svc.id}"]`)
+          ?.focus()
+      })
+    }
+  }
 
   return (
-    <section id="services" className="section-pad bg-white dark:bg-brand-navy-2/40" aria-labelledby="services-heading">
+    <div ref={listRef} className="svc-tabs" role="tablist" aria-label="Services" onKeyDown={onKeyDown}>
+      {services.map((s) => {
+        const isActive = s.id === selected.id
+        return (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            data-svc={s.id}
+            aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
+            onClick={() => onSelect(s)}
+            className={`svc-tab${isActive ? ' is-active' : ''}`}
+          >
+            {isActive && (
+              <motion.span
+                layoutId="svc-tab-glow"
+                className="svc-tab__glow"
+                transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
+                aria-hidden="true"
+              />
+            )}
+            <span className="svc-tab__icon" aria-hidden="true">
+              <s.icon className="h-4 w-4" />
+            </span>
+            <span className="svc-tab__title">{s.title}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function ServiceStage({
+  selected,
+  onLearnMore,
+}: {
+  selected: Service
+  onLearnMore: (s: Service, trigger: HTMLElement | null) => void
+}) {
+  const learnRef = useRef<HTMLButtonElement>(null)
+  return (
+    <div className="svc-stage">
+      <div className="svc-visuals">
+        {services.map((s) => (
+          <div
+            key={s.id}
+            className={`svc-visual${s.id === selected.id ? ' is-active' : ''}`}
+            role="tabpanel"
+            aria-hidden={s.id !== selected.id}
+          >
+            <div className="svc-visual-frame">
+              <ServiceVisual service={s} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="svc-copy" key={selected.id}>
+        <h3 className="svc-copy__title">{selected.title}</h3>
+        <p className="svc-copy__desc">{selected.description}</p>
+        <button
+          ref={learnRef}
+          type="button"
+          onClick={() => onLearnMore(selected, learnRef.current)}
+          className={`mt-5 inline-flex items-center gap-1.5 text-sm font-semibold ${MINT.text}`}
+        >
+          Learn more
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function Services() {
+  const [active, setActive] = useState<Service | null>(null)
+  const [selectedId, setSelectedId] = useState(services[0].id)
+  const returnFocus = useRef<HTMLElement | null>(null)
+  const rootRef = useRef<HTMLElement>(null)
+  const selected = services.find((s) => s.id === selectedId) ?? services[0]
+
+  // pause off-screen visual loops
+  useEffect(() => {
+    const el = rootRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => el.classList.toggle('in-view', entry.isIntersecting),
+      { threshold: 0.15 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const openService = useCallback((service: Service, trigger?: HTMLElement | null) => {
+    returnFocus.current = trigger ?? null
+    setActive(service)
+  }, [])
+
+  const closeService = useCallback(() => {
+    setActive(null)
+    const trigger = returnFocus.current
+    returnFocus.current = null
+    if (trigger) requestAnimationFrame(() => trigger.focus())
+  }, [])
+
+  return (
+    <section
+      id="services"
+      ref={rootRef}
+      className="svc-cine section-pad bg-paper"
+      aria-labelledby="services-heading"
+    >
       <div className="container-x">
         <SectionHeading
           eyebrow="Services"
           title="End-to-end technology services"
           subtitle="From a single automation workflow to a full enterprise platform — one team, one standard of engineering. Select a service to learn more."
         />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s, i) => (
-            <ServiceCard key={s.id} service={s} onOpen={setActive} index={i} />
-          ))}
-        </div>
+        <Reveal className="mt-14">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+            <ServiceTabs selected={selected} onSelect={(s) => setSelectedId(s.id)} />
+            <ServiceStage selected={selected} onLearnMore={openService} />
+          </div>
+        </Reveal>
       </div>
 
       <AnimatePresence>
-        {active && <ServiceModal service={active} onClose={() => setActive(null)} />}
+        {active && <ServiceModal service={active} onClose={closeService} />}
       </AnimatePresence>
     </section>
   )

@@ -5,7 +5,7 @@ import { industries } from '../../config/industries'
 
 export function MobileIndustries() {
   return (
-    <MSection id="industries" labelledBy="m-industries-heading" className="bg-white dark:bg-brand-navy-2/40">
+    <MSection id="industries" labelledBy="m-industries-heading" className="bg-white">
       <MHeading
         eyebrow="Industries"
         title="Experience across sectors"

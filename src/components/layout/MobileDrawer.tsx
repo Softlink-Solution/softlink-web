@@ -50,7 +50,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
   // Swipe-to-close logic
   const x = useMotionValue(0)
-  const onDragEnd = (_: any, info: PanInfo) => {
+  const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x > 120) { // 30% of 380px ~ 114px
       onClose()
     }

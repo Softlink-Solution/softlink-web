@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Services — tabs + animated preview stage (.svc-cine)
+   Scoped styles; all colors via --cine-* theme tokens (light + dark).
+   ========================================================================== */
+
+.svc-cine {
+  position: relative;
+}
+
+/* ---- left tab list ---- */
+.svc-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.svc-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  padding: .7rem .9rem;
+  border-radius: .85rem;
+  border: 1px solid transparent;
+  text-align: left;
+  color: var(--cine-muted);
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease;
+}
+.svc-tab:hover { color: var(--cine-text); background: var(--cine-surface); }
+.svc-tab.is-active {
+  color: var(--cine-text);
+  border-color: var(--cine-border);
+  background: var(--cine-surface-2);
+}
+.svc-tab:focus-visible {
+  outline: 2px solid var(--cine-mint);
+  outline-offset: 2px;
+}
+.svc-tab__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .65rem;
+  background: var(--cine-surface);
+  color: var(--cine-muted);
+  transition: color .25s ease, background-color .25s ease;
+}
+.svc-tab.is-active .svc-tab__icon {
+  background: rgb(32 190 140 / .16);
+  color: var(--cine-mint);
+}
+.svc-tab__title {
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.svc-tab__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgb(32 190 140 / .35), 0 8px 30px -12px rgb(32 190 140 / .45);
+  pointer-events: none;
+}
+
+/* ---- preview stage ---- */
+.svc-stage {
+  position: relative;
+}
+.svc-visuals {
+  position: relative;
+  min-height: 22rem;
+}
+.svc-visual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.21,.47,.32,.98);
+  pointer-events: none;
+}
+.svc-visual.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.svc-visual-frame {
+  position: relative;
+  width: min(28rem, 92%);
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  border: 1px solid var(--cine-border);
+  background: var(--cine-surface-2);
+  box-shadow: 0 24px 60px -30px rgb(10 27 51 / .25);
+  overflow: hidden;
+}
+.svc-visual-frame svg { width: 100%; height: 100%; display: block; }
+
+/* loops run only while visual active + section in view */
+.svc-anim { animation-play-state: paused; }
+.svc-cine.in-view .svc-visual.is-active .svc-anim { animation-play-state: running; }
+
+/* selected service copy */
+.svc-copy { margin-top: 1.25rem; }
+.svc-copy__title {
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cine-text);
+}
+.svc-copy__desc {
+  margin-top: .5rem;
+  max-width: 38rem;
+  font-size: .95rem;
+  line-height: 1.65;
+  color: var(--cine-muted);
+}
+
+/* ==========================================================================
+   Visual 1 — modules assemble into a custom shape
+   ========================================================================== */
+.svc-block {
+  fill: var(--cine-surface);
+  stroke: var(--cine-mint);
+  stroke-width: 2;
+  rx: 8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-assemble 7s cubic-bezier(.4,0,.2,1) infinite;
+}
+.svc-block:nth-child(2) { animation-delay: .15s; }
+.svc-block:nth-child(3) { animation-delay: .3s; }
+.svc-block:nth-child(4) { animation-delay: .45s; }
+.svc-block:nth-child(5) { animation-delay: .6s; }
+.svc-block:nth-child(6) { animation-delay: .75s; }
+.svc-block:nth-child(7) { animation-delay: .9s; }
+@keyframes svc-assemble {
+  0%   { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); opacity: 0; }
+  12%  { opacity: 1; }
+  38%  { transform: translate(0, 0) rotate(0); opacity: 1; }
+  72%  { transform: translate(0, 0) rotate(0); opacity: 1; }
+  92%  { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); opacity: 0; }
+  100% { transform: translate(var(--sx), var(--sy)) rotate(var(--sr)); opacity: 0; }
+}
+
+/* ==========================================================================
+   Visual 2 — tenants connect to one platform
+   ========================================================================== */
+.svc-tenant line {
+  stroke: var(--cine-mint);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: svc-draw 6s ease-in-out infinite;
+}
+.svc-tenant line:nth-of-type(2) { animation-delay: .35s; }
+.svc-tenant line:nth-of-type(3) { animation-delay: .7s; }
+.svc-tenant line:nth-of-type(4) { animation-delay: 1.05s; }
+.svc-tenant line:nth-of-type(5) { animation-delay: 1.4s; }
+.svc-tenant circle.tenant-node {
+  fill: var(--cine-blue);
+  stroke: var(--cine-bg);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-node 6s ease-in-out infinite;
+}
+.svc-tenant circle.tenant-node:nth-of-type(3) { animation-delay: .35s; }
+.svc-tenant circle.tenant-node:nth-of-type(4) { animation-delay: .7s; }
+.svc-tenant circle.tenant-node:nth-of-type(5) { animation-delay: 1.05s; }
+.svc-tenant circle.tenant-node:nth-of-type(6) { animation-delay: 1.4s; }
+.svc-tenant rect.platform {
+  fill: var(--cine-mint);
+  rx: 10;
+  animation: svc-platform 6s ease-in-out infinite;
+}
+@keyframes svc-draw {
+  0%   { stroke-dashoffset: 320; opacity: 0; }
+  10%  { opacity: 1; }
+  40%  { stroke-dashoffset: 0; opacity: 1; }
+  70%  { stroke-dashoffset: 0; opacity: 1; }
+  88%  { stroke-dashoffset: 320; opacity: 0; }
+  100% { stroke-dashoffset: 320; opacity: 0; }
+}
+@keyframes svc-node {
+  0%, 10% { transform: scale(.3); opacity: 0; }
+  22% { transform: scale(1); opacity: 1; }
+  78% { transform: scale(1); opacity: 1; }
+  92%, 100% { transform: scale(.3); opacity: 0; }
+}
+@keyframes svc-platform {
+  0%, 6% { transform: scaleX(.6); opacity: 0; }
+  16% { transform: scaleX(1); opacity: 1; }
+  80% { transform: scaleX(1); opacity: 1; }
+  94%, 100% { transform: scaleX(.6); opacity: 0; }
+}
+.svc-tenant rect.platform { transform-box: fill-box; transform-origin: center; }
+
+/* ==========================================================================
+   Visual 3 — departments link together
+   ========================================================================== */
+.svc-dept line {
+  stroke: var(--cine-blue);
+  stroke-width: 1.6;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: svc-dept-draw 6.5s ease-in-out infinite;
+}
+.svc-dept line:nth-of-type(2) { animation-delay: .3s; }
+.svc-dept line:nth-of-type(3) { animation-delay: .6s; }
+.svc-dept line:nth-of-type(4) { animation-delay: .9s; }
+.svc-dept line:nth-of-type(5) { animation-delay: 1.2s; }
+.svc-dept line:nth-of-type(6) { animation-delay: 1.5s; }
+.svc-dept rect.dept {
+  fill: var(--cine-surface);
+  stroke: var(--cine-mint);
+  stroke-width: 1.6;
+  rx: 8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-dept-node 6.5s ease-in-out infinite;
+}
+.svc-dept rect.dept:nth-of-type(3) { animation-delay: .3s; }
+.svc-dept rect.dept:nth-of-type(4) { animation-delay: .6s; }
+.svc-dept rect.dept:nth-of-type(5) { animation-delay: .9s; }
+.svc-dept rect.dept:nth-of-type(6) { animation-delay: 1.2s; }
+.svc-dept rect.dept:nth-of-type(7) { animation-delay: 1.5s; }
+.svc-dept circle.hub {
+  fill: var(--cine-core);
+  stroke: var(--cine-bg);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svc-hub 6.5s ease-in-out infinite;
+}
+@keyframes svc-dept-draw {
+  0%   { stroke-dashoffset: 260; opacity: 0; }
+  10%  { opacity: 1; }
+  42%  { stroke-dashoffset: 0; opacity: 1; }
+  72%  { stroke-dashoffset: 0; opacity: 1; }
+  90%  { stroke-dashoffset: 260; opacity: 0; }
+  100% { stroke-dashoffset: 260; opacity: 0; }
+}
+@keyframes svc-dept-node {
+  0%, 8% { transform: scale(.4); opacity: 0; }
+  20% { transform: scale(1); opacity: 1; }
+  78% { transform: scale(1); opacity: 1; }
+  94%, 100% { transform: scale(.4); opacity: 0; }
+}
+@keyframes svc-hub {
+  0%, 5% { transform: scale(.4); opacity: 0; }
+  14% { transform: scale(1); opacity: 1; }
+  82% { transform: scale(1); opacity: 1; }
+  96%, 100% { transform: scale(.4); opacity: 0; }
+}
+
+/* ==========================================================================
+   Mobile accordion (.svc-acc)
+   ========================================================================== */
+.svc-acc { display: flex; flex-direction: column; gap: .6rem; }
+.svc-acc__item {
+  border-radius: 1rem;
+  border: 1px solid var(--cine-border);
+  background: var(--cine-bg);
+  overflow: hidden;
+}
+.svc-acc__btn {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  padding: .95rem 1.1rem;
+  text-align: left;
+}
+.svc-acc__btn:focus-visible { outline: 2px solid var(--cine-mint); outline-offset: -2px; }
+.svc-acc__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: .7rem;
+  background: var(--cine-surface);
+  color: var(--cine-muted);
+}
+.svc-acc__item.is-open .svc-acc__icon { color: var(--cine-mint); }
+.svc-acc__title {
+  flex: 1;
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--cine-text);
+}
+.svc-acc__chev { flex: none; color: var(--cine-subtle); transition: transform .3s ease; }
+.svc-acc__item.is-open .svc-acc__chev { transform: rotate(180deg); }
+.svc-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s cubic-bezier(.21,.47,.32,.98);
+}
+.svc-acc__item.is-open .svc-acc__panel { grid-template-rows: 1fr; }
+.svc-acc__panel-inner { overflow: hidden; }
+.svc-acc__body { padding: 0 1.1rem 1.1rem 4rem; }
+.svc-acc__desc { font-size: .88rem; line-height: 1.6; color: var(--cine-muted); }
+.svc-acc__visual { margin-top: .9rem; }
+.svc-acc__visual .svc-visual-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
+}
+/* loops run only while the item is open and section in view */
+.svc-anim { animation-play-state: paused; }
+.svc-cine.in-view .svc-visual.is-active .svc-anim,
+.svc-cine.in-view .svc-acc__item.is-open .svc-anim { animation-play-state: running; }
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-anim { animation: none !important; }
+  .svc-visual, .svc-tab, .svc-tab__icon, .svc-acc__panel, .svc-acc__chev { transition: none !important; }
+  /* finished still frames */
+  .svc-block { opacity: 1 !important; transform: none !important; }
+  .svc-tenant line { stroke-dashoffset: 0 !important; opacity: 1 !important; animation: none !important; }
+  .svc-tenant circle.tenant-node, .svc-tenant rect.platform { transform: none !important; opacity: 1 !important; animation: none !important; }
+  .svc-dept line { stroke-dashoffset: 0 !important; opacity: 1 !important; animation: none !important; }
+  .svc-dept rect.dept, .svc-dept circle.hub { transform: none !important; opacity: 1 !important; animation: none !important; }
+}

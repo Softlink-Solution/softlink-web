@@ -3,6 +3,7 @@ import { Reveal } from '../ui/Reveal'
 import { MSection, MHeading } from './bits'
 import { ParticleNetwork } from '../animations/ParticleNetwork'
 import { ContactForm } from '../sections/ContactForm'
+import { ContactMapLite } from '../sections/ContactMapLite'
 import { company } from '../../config/company'
 
 const contactRows = [
@@ -70,7 +71,7 @@ export function MobileContact() {
               </>
             )
             const cls =
-              'flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm transition-colors active:border-mint-400/50'
+              'flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm transition-all active:scale-[0.98] active:border-mint-400/50'
             return (
               <Reveal key={row.label} delay={i * 0.06}>
                 {row.href ? (
@@ -91,20 +92,20 @@ export function MobileContact() {
 
         {/* form */}
         <Reveal delay={0.15}>
-          <div className="glow-border relative mx-auto mt-8 max-w-md rounded-3xl bg-white p-5 shadow-card">
-            <h3 className="font-display text-lg font-bold text-ink">Start a conversation</h3>
-            <p className="mt-2 text-sm text-slate-600">
+          <div className="glow-border relative mx-auto mt-8 max-w-md rounded-3xl border border-ink/15 bg-white p-5 shadow-card dark:border-mint-500/25 dark:bg-white/[0.03] dark:shadow-none dark:bg-gradient-to-br dark:from-mint-500/15 dark:via-transparent dark:to-transparent">
+            <h3 className="font-display text-lg font-bold text-ink dark:text-white">Start a conversation</h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               Tell us about your project or challenge and we'll get back to you.
             </p>
             <div className="mt-5">
               <ContactForm />
             </div>
-            <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink/10 pt-4">
-              <p className="text-xs text-slate-500">Prefer to talk first?</p>
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink/10 pt-4 dark:border-white/10">
+              <p className="text-xs text-slate-500 dark:text-slate-400">Prefer to talk first?</p>
               <div className="flex gap-2">
                 <a
                   href={company.phoneHref}
-                  className="btn-ghost !rounded-full !px-4 !py-2 !text-xs"
+                  className="btn-ghost !px-4 !py-2 !text-xs"
                 >
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   Call
@@ -113,13 +114,20 @@ export function MobileContact() {
                   href={company.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost !rounded-full !px-4 !py-2 !text-xs"
+                  className="btn-ghost !px-4 !py-2 !text-xs"
                 >
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                   WhatsApp
                 </a>
               </div>
             </div>
+          </div>
+        </Reveal>
+
+        {/* lite map card below the contact form */}
+        <Reveal delay={0.2}>
+          <div className="mx-auto mt-6 max-w-md">
+            <ContactMapLite size="phone" />
           </div>
         </Reveal>
       </div>

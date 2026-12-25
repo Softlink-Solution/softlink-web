@@ -1,7 +1,7 @@
 import { company } from '../../config/company'
 
 interface LogoProps {
-  /** 'dark' renders the logo on a light chip for navy/dark surfaces */
+  /** 'dark' renders the dark-surface logo variant (for always-dark areas like the footer) */
   variant?: 'light' | 'dark'
   className?: string
 }
@@ -36,24 +36,36 @@ export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
   )
 }
 
+const logoCls = 'w-[4.5rem] h-auto transition-transform duration-300 group-hover:scale-105 md:w-24'
+
 export function Logo({ variant = 'light', className = '' }: LogoProps) {
-  const img = (
-    <img
-      src="/logo-light.png"
-      alt={company.name}
-      width={2013}
-      height={428}
-      className="h-6 w-auto transition-transform duration-300 group-hover:scale-105 md:h-8"
-    />
-  )
   return (
     <a href="/#home" className={`group inline-flex items-center ${className}`} aria-label={`${company.name} — home`}>
       {variant === 'dark' ? (
-        <span className="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-card">
-          {img}
-        </span>
+        <img
+          src="/logo-dark.png"
+          alt={company.name}
+          width={2172}
+          height={724}
+          className={logoCls}
+        />
       ) : (
-        img
+        <>
+          <img
+            src="/logo-light.png"
+            alt={company.name}
+            width={2013}
+            height={428}
+            className={`${logoCls} dark:hidden`}
+          />
+          <img
+            src="/logo-dark.png"
+            alt={company.name}
+            width={2172}
+            height={724}
+            className={`${logoCls} hidden dark:inline-block`}
+          />
+        </>
       )}
     </a>
   )

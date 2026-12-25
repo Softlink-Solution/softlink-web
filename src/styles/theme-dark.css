@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Softlink Solutions — premium dark theme
+   Loaded after index.css. Every rule is scoped under [data-theme="dark"].
+   The light theme is untouched: nothing here applies without the attribute.
+   Brand tokens sampled from the logo: greens #47DA96/#11C180/#02A473,
+   blues #004177/#01214B, navy #001432/#00102A.
+   ========================================================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces: navy, never pure black */
+  --bg: #050B18;
+  --surface-1: #0A1428;
+  --surface-2: #0D1A36;
+  --surface-3: #12244A;
+
+  /* Text */
+  --text: #EAF1FB;
+  --text-muted: #A9B9D2;
+  --text-subtle: #8395B3;
+
+  /* Brand */
+  --primary: #11C180;
+  --primary-hover: #47DA96;
+  --primary-active: #02A473;
+  --on-primary: #00102A;
+  --brand-blue: #004177;
+  --link: #47DA96;
+
+  /* Lines and focus */
+  --border: #1C2D52;
+  --border-strong: #5A7099;
+  --focus: #47DA96;
+
+  /* Status */
+  --success: #47DA96;
+  --warning: #F5B84B;
+  --danger: #FF7A85;
+  --info: #5CB3FF;
+
+  /* Effects */
+  --gradient-brand: linear-gradient(135deg, #47DA96 0%, #02A473 45%, #004177 100%);
+  --shadow: 0 12px 32px rgb(0 0 0 / .45);
+  --glow: 0 0 0 4px rgb(17 193 128 / .22);
+}
+
+/* ---------- Base ---------- */
+
+:root[data-theme='dark'] body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] ::selection {
+  background-color: rgb(71 218 150 / .35);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] :focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+}
+
+/* ---------- Section & surface backgrounds ----------
+   Sections use explicit Tailwind bg utilities; map the light alternation
+   onto the navy surface ramp (paper → deepest, white → surface-1). */
+
+:root[data-theme='dark'] .bg-paper {
+  background-color: var(--bg);
+}
+
+:root[data-theme='dark'] .bg-white,
+:root[data-theme='dark'] .bg-surface-light {
+  background-color: var(--surface-1);
+}
+
+:root[data-theme='dark'] .bg-brand-navy {
+  background-color: #001432;
+}
+
+:root[data-theme='dark'] .bg-brand-navy-2,
+:root[data-theme='dark'] .bg-brand-navy-2\/40 {
+  background-color: var(--surface-2);
+}
+
+/* Soft brand bands keep their navy identity, deepened to the logo navy */
+:root[data-theme='dark'] .bg-ink {
+  background-color: #00102A;
+  color: var(--text-muted);
+}
+
+/* ---------- Text ---------- */
+
+:root[data-theme='dark'] .text-ink,
+:root[data-theme='dark'] .text-slate-900,
+:root[data-theme='dark'] .text-slate-800,
+:root[data-theme='dark'] .text-slate-700,
+:root[data-theme='dark'] .text-white {
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .text-slate-600,
+:root[data-theme='dark'] .text-slate-500 {
+  color: var(--text-muted);
+}
+
+:root[data-theme='dark'] .text-slate-400,
+:root[data-theme='dark'] .text-slate-300 {
+  color: var(--text-subtle);
+}
+
+:root[data-theme='dark'] .text-ink\/50 {
+  color: var(--text-subtle);
+}
+
+:root[data-theme='dark'] .text-ink\/70,
+:root[data-theme='dark'] .text-ink\/80 {
+  color: var(--text-muted);
+}
+
+:root[data-theme='dark'] .text-mint-600,
+:root[data-theme='dark'] .text-mint-700,
+:root[data-theme='dark'] .text-emerald-600,
+:root[data-theme='dark'] .text-emerald-700 {
+  color: var(--link);
+}
+
+/* Mint-on-dark readability for accent text already using light variants */
+:root[data-theme='dark'] .text-mint-300,
+:root[data-theme='dark'] .text-mint-400 {
+  color: var(--primary-hover);
+}
+
+:root[data-theme='dark'] .text-rose-600 {
+  color: var(--danger);
+}
+
+:root[data-theme='dark'] .text-rose-300 {
+  color: #FF9AA2;
+}
+
+/* Pale mint surfaces (chips, open FAQ, badges) → translucent brand tint */
+:root[data-theme='dark'] .bg-mint-50 {
+  background-color: rgb(17 193 128 / .1);
+}
+
+:root[data-theme='dark'] .bg-mint-100 {
+  background-color: rgb(17 193 128 / .16);
+}
+
+/* ---------- Borders & rings ---------- */
+
+:root[data-theme='dark'] .border-ink\/20,
+:root[data-theme='dark'] .border-ink\/25,
+:root[data-theme='dark'] .border-slate-200,
+:root[data-theme='dark'] .border-slate-300 {
+  border-color: var(--border);
+}
+
+/* Ink-tinted fills used as subtle surfaces — invisible on navy without this */
+:root[data-theme='dark'] .bg-ink\/5,
+:root[data-theme='dark'] .bg-ink\/10 {
+  background-color: rgb(169 185 210 / .06);
+}
+
+:root[data-theme='dark'] .border-mint-500\/30,
+:root[data-theme='dark'] .border-mint-500\/40,
+:root[data-theme='dark'] .border-emerald-500\/30,
+:root[data-theme='dark'] .border-emerald-500\/40 {
+  border-color: rgb(17 193 128 / .35);
+}
+
+/* ---------- Component classes (index.css) ---------- */
+
+:root[data-theme='dark'] .section-title {
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .section-subtitle {
+  color: var(--text-muted);
+}
+
+:root[data-theme='dark'] .eyebrow {
+  color: var(--link);
+}
+
+:root[data-theme='dark'] .card-surface {
+  background-color: var(--surface-2);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme='dark'] .card-surface:hover {
+  border-color: rgb(17 193 128 / .35);
+}
+
+/* Primary button: brand green with navy text — never white on green */
+:root[data-theme='dark'] .btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+:root[data-theme='dark'] .btn-primary:hover {
+  background-color: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+:root[data-theme='dark'] .btn-primary:active {
+  background-color: var(--primary-active);
+  color: var(--on-primary);
+}
+
+:root[data-theme='dark'] .btn-ghost {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .btn-ghost:hover {
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+
+/* ---------- Header ---------- */
+
+:root[data-theme='dark'] header {
+  background-color: rgb(10 20 40 / .82);
+  border-bottom-color: var(--border);
+  box-shadow: 0 8px 30px rgb(0 0 0 / .35);
+}
+
+:root[data-theme='dark'] header nav a {
+  color: var(--text-muted);
+}
+
+:root[data-theme='dark'] header nav a:hover {
+  color: var(--primary-hover);
+}
+
+/* Mobile nav panel inside header */
+:root[data-theme='dark'] header .bg-paper\/95 {
+  background-color: rgb(10 20 40 / .95);
+  border-top-color: var(--border);
+}
+
+/* ---------- Footer (already navy — align to logo navy ramp) ---------- */
+
+:root[data-theme='dark'] footer {
+  background-color: #00102A;
+}
+
+/* ---------- Forms: inputs, selects, textarea, search ---------- */
+
+:root[data-theme='dark'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] textarea {
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text);
+  caret-color: var(--primary);
+}
+
+:root[data-theme='dark'] input::placeholder,
+:root[data-theme='dark'] textarea::placeholder {
+  color: var(--text-subtle);
+}
+
+:root[data-theme='dark'] input:focus,
+:root[data-theme='dark'] select:focus,
+:root[data-theme='dark'] textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(17 193 128 / .18);
+  outline: none;
+}
+
+/* Browser autofill — keep the dark surface instead of white/yellow flash */
+:root[data-theme='dark'] input:-webkit-autofill,
+:root[data-theme='dark'] input:-webkit-autofill:hover,
+:root[data-theme='dark'] input:-webkit-autofill:focus,
+:root[data-theme='dark'] textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--surface-2) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Disabled state */
+:root[data-theme='dark'] input:disabled,
+:root[data-theme='dark'] select:disabled,
+:root[data-theme='dark'] textarea:disabled,
+:root[data-theme='dark'] button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* ---------- Contact form card & custom dropdown ---------- */
+
+:root[data-theme='dark'] .glow-border {
+  border-color: rgb(17 193 128 / .3);
+}
+
+/* FormSelect trigger + dropdown panel */
+:root[data-theme='dark'] button[aria-haspopup='listbox'] {
+  background-color: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] button[aria-haspopup='listbox']:hover {
+  border-color: var(--primary);
+}
+
+:root[data-theme='dark'] [role='listbox'] {
+  background-color: var(--surface-2);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme='dark'] [role='option'] {
+  color: var(--text-muted);
+}
+
+:root[data-theme='dark'] [role='option']:hover,
+:root[data-theme='dark'] [role='option'][aria-selected='true'] {
+  background-color: rgb(17 193 128 / .12);
+  color: var(--text);
+}
+
+/* ---------- FAQ accordion items ---------- */
+
+:root[data-theme='dark'] .rounded-2xl.border.border-ink\/10 {
+  background-color: var(--surface-1);
+  border-color: var(--border);
+}
+
+/* ---------- Sheets & modals ---------- */
+
+:root[data-theme='dark'] .rounded-t-3xl {
+  background-color: var(--surface-1);
+  border-top-color: var(--border);
+}
+
+/* ---------- Scrollbars ---------- */
+
+:root[data-theme='dark'] * {
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ---------- Grids & decorative layers ---------- */
+
+:root[data-theme='dark'] .bg-grid,
+:root[data-theme='dark'] .bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(169 185 210 / .05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(169 185 210 / .05) 1px, transparent 1px);
+}
+
+/* ---------- Marquee edge fades already handled via section bg mapping.
+     Inline gradient overlays on images stay as-is (they sit on imagery). */
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='dark'] *,
+  :root[data-theme='dark'] *::before,
+  :root[data-theme='dark'] *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---------- Print: always light ---------- */
+
+@media print {
+  :root[data-theme='dark'] body {
+    background: #fff !important;
+    color: #0A1B33 !important;
+  }
+
+  :root[data-theme='dark'] .card-surface,
+  :root[data-theme='dark'] .bg-paper,
+  :root[data-theme='dark'] .bg-white,
+  :root[data-theme='dark'] .bg-surface-light,
+  :root[data-theme='dark'] .bg-brand-navy,
+  :root[data-theme='dark'] .bg-brand-navy-2 {
+    background: #fff !important;
+    color: #0A1B33 !important;
+    border-color: #ddd !important;
+    box-shadow: none !important;
+  }
+
+  :root[data-theme='dark'] header,
+  :root[data-theme='dark'] footer {
+    background: #fff !important;
+    color: #0A1B33 !important;
+  }
+
+  :root[data-theme='dark'] .text-ink,
+  :root[data-theme='dark'] .text-white,
+  :root[data-theme='dark'] .text-slate-900,
+  :root[data-theme='dark'] .text-slate-700,
+  :root[data-theme='dark'] .text-slate-600,
+  :root[data-theme='dark'] .text-slate-500,
+  :root[data-theme='dark'] .text-slate-400 {
+    color: #0A1B33 !important;
+  }
+}
