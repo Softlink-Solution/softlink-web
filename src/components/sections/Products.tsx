@@ -58,7 +58,7 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
         <div className="p-8">
           <div className="flex items-center gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-mint-400/30 to-mint-500/5 text-mint-600 ring-1 ring-mint-500/25 backdrop-blur dark:text-mint-400">
-              <img src="/favicon.png" alt="" className="h-7 w-7" aria-hidden="true" />
+              <img src="/main-icon.png" alt="" className="h-7 w-7" aria-hidden="true" />
             </div>
             <div>
               <span className="inline-block rounded-full bg-mint-50 px-2.5 py-0.5 text-xs font-semibold text-mint-700 ring-1 ring-mint-500/20 dark:bg-mint-500/10 dark:text-mint-300">

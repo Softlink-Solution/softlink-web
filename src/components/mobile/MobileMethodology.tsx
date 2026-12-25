@@ -124,7 +124,7 @@ export function MobileMethodology() {
               className="relative flex gap-5 pb-8 last:pb-0"
             >
               <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-mint-500/30 bg-white shadow-card dark:bg-brand-navy-2 dark:shadow-card-dark">
-                <img src="/favicon.png" alt="" className="h-6 w-6 text-mint-600 dark:text-mint-400" aria-hidden="true" />
+                <img src="/main-icon.png" alt="" className="h-6 w-6 text-mint-600 dark:text-mint-400" aria-hidden="true" />
                 <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-mint-500 text-[9px] font-bold text-ink">
                   {stage.number}
                 </span>

@@ -162,7 +162,7 @@ function LiveMapCard() {
             pin.className = 'cmap-pin'
             pin.innerHTML =
               '<span class="cmap-pin__ring" aria-hidden="true"></span>' +
-              '<span class="cmap-pin__dot"><img src="/favicon.png" alt="" /></span>'
+              '<span class="cmap-pin__dot"><img src="/favicon.svg" alt="" /></span>'
             new maplibregl.Marker({ element: pin, anchor: 'bottom' })
               .setLngLat(PIN)
               .addTo(map)
