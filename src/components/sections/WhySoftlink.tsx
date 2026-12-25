@@ -175,7 +175,7 @@ export function WhySoftlink() {
           {/* fixed description area below the core */}
           <div className="why-desc" aria-live="polite">
             <div className="flex items-center justify-center gap-2">
-              <img src="/main-icon.png" alt="" className="why-desc__icon h-4 w-4" aria-hidden="true" />
+              <item.icon className="why-desc__icon h-4 w-4" aria-hidden="true" />
               <p className="why-desc__title">{item.title}</p>
             </div>
             <p className="why-desc__text">{item.description}</p>

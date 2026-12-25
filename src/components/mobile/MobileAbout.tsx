@@ -47,7 +47,7 @@ export function MobileAbout() {
           <Reveal key={f.label} delay={i * 0.06} className="h-full">
             <div className="card-surface flex h-full flex-col items-center p-5 text-center">
               <div className="flex items-center justify-center gap-2.5">
-                <img src="/main-icon.png" alt="" className="h-5 w-5 shrink-0 text-mint-500" aria-hidden="true" />
+                <f.icon className="h-5 w-5 shrink-0 text-mint-500" aria-hidden="true" />
                 <dd className="font-display text-3xl font-bold tracking-tight text-ink dark:text-white">
                   <Counter value={Number(f.value)} />
                   {'suffix' in f && f.suffix}

@@ -44,7 +44,7 @@ export function ProductShot({
       {/* neutral branded placeholder — always beneath, revealed if shots missing */}
       <div className={`prod-placeholder${className ? ` ${className}` : ''}`} aria-hidden="true">
         <span className="prod-placeholder__icon">
-          <img src="/main-icon.png" alt="" className="h-8 w-8" />
+          <product.icon className="h-8 w-8" />
         </span>
         <span className="prod-placeholder__name">{product.name}</span>
       </div>
