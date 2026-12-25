@@ -23,7 +23,7 @@ export function MobileWhy() {
 
         {/* logo mark */}
         <div className="why-logo" aria-hidden="true">
-          <img src="/favicon.svg" alt="" width={72} height={72} />
+          <img src="/favicon.png" alt="" width={72} height={72} />
         </div>
 
         {/* vertical branching tree — all text visible, no interaction needed */}
@@ -33,7 +33,7 @@ export function MobileWhy() {
             <div key={item.title} className="why-tree__item">
               <span className="why-tree__node" aria-hidden="true" />
               <span className="why-tree__icon" aria-hidden="true">
-                <img src="/main-icon.png" alt="" className="h-5 w-5" />
+                <item.icon className="h-5 w-5" />
               </span>
               <div className="min-w-0">
                 <h3 className="why-tree__title">{item.title}</h3>

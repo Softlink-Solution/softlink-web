@@ -126,7 +126,7 @@ export function ContactMapLite({ size = 'phone' }: { size?: 'phone' | 'tablet' }
     >
       {/* 1 — header */}
       <div className="flex items-center gap-3 px-4 pt-4 sm:px-5">
-        <img src="/favicon.svg" alt="" className="h-10 w-10 shrink-0 rounded-xl" />
+        <img src="/favicon.png" alt="" className="h-10 w-10 shrink-0 rounded-xl" />
         <div className="min-w-0">
           <p className="truncate font-display text-sm font-bold text-ink dark:text-white">
             Softlink Solutions
