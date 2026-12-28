@@ -182,7 +182,9 @@ function ServiceStage({
             role="tabpanel"
             aria-hidden={s.id !== selected.id}
           >
-            <div className={`svc-visual-frame${hasServiceMockup(s) ? ' svc-visual-frame--mock' : ''}`}>
+            <div
+              className={`svc-visual-frame${hasServiceMockup(s) ? ` svc-visual-frame--mock${s.id === 'web' ? ' svc-visual-frame--tall' : ''}` : ''}`}
+            >
               <ServiceVisual service={s} />
             </div>
           </div>

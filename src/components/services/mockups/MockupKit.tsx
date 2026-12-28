@@ -38,6 +38,21 @@ export function SevChip({ level, children }: { level: SevLevel; children: ReactN
   )
 }
 
+export type ChipTone = 'ok' | 'info' | 'warn' | 'crit' | 'high' | 'accent' | undefined
+
+export function Chip({ tone, children }: { tone?: ChipTone; children: ReactNode }) {
+  return <span className={`svc-mock__chip${tone ? ` svc-mock__chip--${tone}` : ''}`}>{children}</span>
+}
+
+export function Kpi({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="svc-mock__kpi">
+      <b>{value}</b>
+      <span>{label}</span>
+    </div>
+  )
+}
+
 export function CheckIcon() {
   return (
     <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" aria-hidden="true">
