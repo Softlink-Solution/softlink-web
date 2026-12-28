@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service mockups preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // preview-only: ?theme=dark|light or #dark|#light before first paint
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search)
+          var t = p.get('theme') || (location.hash === '#dark' ? 'dark' : 'light')
+          document.documentElement.classList.toggle('dark', t === 'dark')
+          document.documentElement.dataset.theme = t
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body class="bg-paper">
+    <div id="root"></div>
+    <script type="module" src="/src/preview-mockups.tsx"></script>
+  </body>
+</html>
