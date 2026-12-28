@@ -303,10 +303,10 @@ export function MobileFooter() {
         {/* bottom bar */}
         <div className="mt-10 flex flex-col items-center gap-4 border-t border-ink/10 pt-6 dark:border-white/10">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs">
-            <a href="#" className="inline-flex min-h-[44px] items-center text-slate-500 transition-colors hover:text-mint-600 dark:text-slate-400 dark:hover:text-mint-400">
+            <a href="/privacy" className="inline-flex min-h-[44px] items-center text-slate-500 transition-colors hover:text-mint-600 dark:text-slate-400 dark:hover:text-mint-400">
               Privacy Policy
             </a>
-            <a href="#" className="inline-flex min-h-[44px] items-center text-slate-500 transition-colors hover:text-mint-600 dark:text-slate-400 dark:hover:text-mint-400">
+            <a href="/terms" className="inline-flex min-h-[44px] items-center text-slate-500 transition-colors hover:text-mint-600 dark:text-slate-400 dark:hover:text-mint-400">
               Terms of Service
             </a>
           </div>

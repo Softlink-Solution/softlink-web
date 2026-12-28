@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useTheme } from './hooks/useTheme'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { initSectionTransitions, initWhyAnimations } from './lib/section-transitions'
@@ -21,19 +22,21 @@ import { AppErrorBoundary } from './components/AppErrorBoundary'
 
 export default function App() {
   useTheme()
+  const location = useLocation()
   const isMobile = useMediaQuery('(max-width: 767px)')
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const isHomepage = location.pathname === '/'
 
-  // scroll-linked section transitions (GSAP ScrollTrigger); re-init on breakpoint change
+  // scroll-linked section transitions (GSAP ScrollTrigger); only on homepage
   useEffect(() => {
-    if (reduceMotion) return
+    if (!isHomepage || reduceMotion) return
     const cleanup = initSectionTransitions(isMobile)
     const cleanupWhy = initWhyAnimations()
     return () => {
       cleanup()
       cleanupWhy()
     }
-  }, [isMobile, reduceMotion])
+  }, [isHomepage, isMobile, reduceMotion])
 
   return (
     <AppErrorBoundary>
