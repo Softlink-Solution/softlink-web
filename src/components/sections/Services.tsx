@@ -5,7 +5,7 @@ import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { company } from '../../config/company'
 import { services, type Service } from '../../config/services'
-import { ServiceVisual } from '../services/ServiceVisual'
+import { hasServiceMockup, ServiceVisual } from '../services/ServiceVisual'
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 
 const MINT = {
@@ -182,7 +182,9 @@ function ServiceStage({
             role="tabpanel"
             aria-hidden={s.id !== selected.id}
           >
-            <div className="svc-visual-frame">
+            <div
+              className={`svc-visual-frame${hasServiceMockup(s) ? ` svc-visual-frame--mock${s.id === 'web' ? ' svc-visual-frame--tall' : ''}` : ''}`}
+            >
               <ServiceVisual service={s} />
             </div>
           </div>

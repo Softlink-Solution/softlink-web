@@ -126,10 +126,10 @@ export function Footer() {
             </a>
           </p>
           <div className="flex items-center gap-6">
-            <a href="#" className={linkCls}>
+            <a href="/privacy" className={linkCls}>
               Privacy Policy
             </a>
-            <a href="#" className={linkCls}>
+            <a href="/terms" className={linkCls}>
               Terms of Service
             </a>
             <button

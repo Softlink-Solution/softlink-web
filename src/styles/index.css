@@ -162,6 +162,76 @@
   }
 }
 
+/* Print styles for legal pages */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .prose h2 {
+    page-break-before: always;
+  }
+  .prose a {
+    text-decoration: underline;
+  }
+  .prose a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+  header, footer, aside {
+    display: none !important;
+  }
+}
+
+/* Tailwind prose plugin styles */
+.prose {
+  color: #334155;
+  max-width: 65ch;
+}
+.prose :where(p):not(:where([class~="not-prose"] *)) {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+.prose :where(h2):not(:where([class~="not-prose"] *)) {
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 1.5em;
+  margin-top: 2em;
+  margin-bottom: 1em;
+  padding-bottom: 0.375em;
+  border-bottom: 1px solid #e5e7eb;
+}
+.prose :where(ul):not(:where([class~="not-prose"] *)) {
+  list-style-type: disc;
+  padding-left: 1.625em;
+}
+.prose :where(li):not(:where([class~="not-prose"] *)) {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+.prose :where(a):not(:where([class~="not-prose"] *)) {
+  color: #2563eb;
+  text-decoration: underline;
+  font-weight: 500;
+}
+.prose :where(strong):not(:where([class~="not-prose"] *)) {
+  color: #111827;
+  font-weight: 600;
+}
+.dark .prose {
+  color: #94a3b8;
+}
+.dark .prose :where(h2):not(:where([class~="not-prose"] *)) {
+  color: #f1f5f9;
+  border-bottom-color: #334155;
+}
+.dark .prose :where(a):not(:where([class~="not-prose"] *)) {
+  color: #60a5fa;
+}
+.dark .prose :where(strong):not(:where([class~="not-prose"] *)) {
+  color: #f1f5f9;
+}
+
 /* About ribbon wipe — position/gradient only; motion driven by GSAP ScrollTrigger */
 .about-wipe {
   position: absolute;

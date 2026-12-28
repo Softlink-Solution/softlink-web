@@ -6,7 +6,7 @@ import { MobileSheet } from './Sheet'
 import { ACCENTS } from './accents'
 import { company } from '../../config/company'
 import { services, type Service } from '../../config/services'
-import { ServiceVisual } from '../services/ServiceVisual'
+import { hasServiceMockup, ServiceVisual } from '../services/ServiceVisual'
 
 function ServiceSheet({ service, onClose }: { service: Service; onClose: () => void }) {
   const accent = ACCENTS[service.accent]
@@ -81,7 +81,9 @@ function ServiceAccordionItem({
           <div className="svc-acc__body">
             <p className="svc-acc__desc">{service.description}</p>
             <div className="svc-acc__visual">
-              <div className="svc-visual-frame">
+              <div
+                className={`svc-visual-frame${hasServiceMockup(service) ? ` svc-visual-frame--mock${service.id === 'web' ? ' svc-visual-frame--tall' : ''}` : ''}`}
+              >
                 <ServiceVisual service={service} />
               </div>
             </div>
