@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import {
   Fingerprint, Wallet, RefreshCcw, Plane, LayoutGrid,
-  Coffee, Truck,
+  Truck,
 } from 'lucide-react'
 
 export type ProductAccent =
@@ -38,6 +38,16 @@ export const products: Product[] = [
     featured: true,
   },
   {
+    id: 'raac',
+    name: 'Raac',
+    tagline: 'Digital platform',
+    description:
+      'A digital platform built by Softlink Solutions to serve its community of users with focused, practical tools.',
+    category: 'Platform',
+    icon: LayoutGrid,
+    accent: 'teal',
+  },
+  {
     id: 'soft-finance',
     name: 'Soft Finance',
     tagline: 'Financial management solutions',
@@ -46,6 +56,17 @@ export const products: Product[] = [
     category: 'Finance',
     icon: Wallet,
     accent: 'sky',
+  },
+  {
+    id: 'soft-truck-ai',
+    name: 'Soft Truck AI',
+    tagline: 'Intelligent transport and logistics',
+    description:
+      'An intelligent transport and logistics solution applying AI concepts to fleet and shipment management.',
+    category: 'Logistics',
+    icon: Truck,
+    accent: 'rose',
+    featured: true,
   },
   {
     id: 'softfx',
@@ -66,46 +87,5 @@ export const products: Product[] = [
     category: 'Travel',
     icon: Plane,
     accent: 'cyan',
-  },
-  {
-    id: 'raac',
-    name: 'Raac',
-    tagline: 'Digital platform',
-    description:
-      'A digital platform built by Softlink Solutions to serve its community of users with focused, practical tools.',
-    category: 'Platform',
-    icon: LayoutGrid,
-    accent: 'teal',
-  },
-  {
-    id: 'kaariye',
-    name: 'Kaariye',
-    tagline: 'Digital software platform',
-    description:
-      'A digital software platform developed by Softlink Solutions, designed around real user needs.',
-    category: 'Platform',
-    icon: LayoutGrid,
-    accent: 'amber',
-  },
-  {
-    id: 'rola-cafe',
-    name: 'Rola Cafe',
-    tagline: 'Business management solution',
-    description:
-      'A business management solution for café operations — ordering, management and day-to-day workflows.',
-    category: 'Hospitality',
-    icon: Coffee,
-    accent: 'orange',
-  },
-  {
-    id: 'soft-truck-ai',
-    name: 'Soft Truck AI',
-    tagline: 'Intelligent transport and logistics',
-    description:
-      'An intelligent transport and logistics solution applying AI concepts to fleet and shipment management.',
-    category: 'Logistics',
-    icon: Truck,
-    accent: 'rose',
-    featured: true,
   },
 ]
