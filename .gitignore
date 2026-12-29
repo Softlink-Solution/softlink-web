@@ -9,3 +9,7 @@ dist-ssr
 .vercel
 *.log
 *.tsbuildinfo
+
+# local design source assets (not shipped)
+/design-assets/
+.superpowers/

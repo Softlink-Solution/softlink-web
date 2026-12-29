@@ -7,7 +7,7 @@ export const aboutIntro = {
   titleAccent: 'built for the world.',
   paragraphs: [
     'Softlink Solutions is a software technology company based in Hargeisa, Somaliland. We design, build and operate intelligent software — from custom applications and SaaS platforms to enterprise systems, business automation and cybersecurity.',
-    'We serve local, regional and international organizations, pairing modern engineering practices with a deep understanding of the markets we work in. Our own products — Soft Attendance, Soft Finance, SoftFX, TravelPro, Raac, Kaariye, Rola Cafe and Soft Truck AI — are built in-house and run on the same standards we bring to client work.',
+    'We serve local, regional and international organizations, pairing modern engineering practices with a deep understanding of the markets we work in. Our own products — Soft Attendance, Soft Finance, SoftFX, TravelPro, Raac and Soft Truck AI — are built in-house and run on the same standards we bring to client work.',
   ],
 }
 

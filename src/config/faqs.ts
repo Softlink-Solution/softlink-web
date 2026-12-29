@@ -17,7 +17,7 @@ export const faqs: Faq[] = [
   {
     question: 'Can you develop a SaaS product for my business?',
     answer:
-      'Yes. We build multi-tenant SaaS applications with subscription billing, role-based access, dashboards and APIs. We also develop and maintain our own product ecosystem, including Soft Attendance, Soft Finance, SoftFX, TravelPro, Raac, Kaariye, Rola Cafe and Soft Truck AI.',
+      'Yes. We build multi-tenant SaaS applications with subscription billing, role-based access, dashboards and APIs. We also develop and maintain our own product ecosystem, including Soft Attendance, Soft Finance, SoftFX, TravelPro, Raac and Soft Truck AI.',
   },
   {
     question: 'Do you work with enterprise organizations?',
